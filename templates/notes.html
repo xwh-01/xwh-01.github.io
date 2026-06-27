@@ -1,0 +1,28 @@
+{{ define "content" }}
+<section class="page-title">
+  <p class="eyebrow">Notes</p>
+  <h1>随手记下的东西</h1>
+  <p>这里像一本一直在写的本子。学习、错题、项目复盘、生活状态都可以放进来，不一定完整，但尽量真实。</p>
+</section>
+
+<section class="filters" aria-label="note filters">
+  <button class="filter is-active" data-type="all" type="button">全部</button>
+  <button class="filter" data-type="学习" type="button">学习</button>
+  <button class="filter" data-type="错题" type="button">错题</button>
+  <button class="filter" data-type="生活" type="button">生活</button>
+</section>
+
+<section class="note-stack">
+  {{ range .Notes }}
+  <article class="note-slip reveal" data-note-type="{{ .Type }}">
+    <div class="card-meta">{{ .DateString }} · {{ .Type }}</div>
+    <h2><a href="/notes/{{ .Slug }}/">{{ .Title }}</a></h2>
+    <p>{{ .Summary }}</p>
+    <div class="tags">
+      {{ range .Tags }}<span>{{ . }}</span>{{ end }}
+    </div>
+    <a class="read-link" href="/notes/{{ .Slug }}/">翻开这篇</a>
+  </article>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "content" }}
+<article class="article">
+  <a class="back-link" href="/projects/">← 回到 Projects</a>
+  <header class="article-head">
+    <p class="eyebrow">Project</p>
+    <h1>{{ .Project.Title }}</h1>
+    <p>{{ .Project.Description }}</p>
+    <div class="detail-meta">
+      <span>{{ .Project.DateString }}</span>
+      <span>{{ .Project.Status }}</span>
+      <a href="{{ .Project.Repo }}" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+    <div class="tags">
+      {{ range .Project.Tech }}<span>{{ . }}</span>{{ end }}
+    </div>
+  </header>
+  <div class="prose">
+    {{ .Project.HTML }}
+  </div>
+</article>
+{{ end }}

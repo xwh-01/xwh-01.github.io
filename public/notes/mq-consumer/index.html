@@ -1,0 +1,62 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New 的个人小站</title>
+  <meta name="description" content="项目、笔记、错题和一些生活碎碎念。">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="main navigation">
+      <a class="brand" href="/">New's Room</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/notes/">Notes</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/xwh-01" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    
+<article class="article">
+  <a class="back-link" href="/notes/">← 回到 Notes</a>
+  <header class="article-head">
+    <p class="eyebrow">学习</p>
+    <h1>MQ 里 consumer 到底是谁</h1>
+    <div class="detail-meta">
+      <span>2026-06-27</span>
+      <span>学习</span>
+    </div>
+    <div class="tags">
+      <span>MQ</span><span>RabbitMQ</span><span>后端</span>
+    </div>
+  </header>
+  <div class="prose">
+    <p>今天终于搞清楚了：</p>
+<p>consumer 不是 MQ 内部凭空冒出来的东西，而是我的下游服务去订阅 queue。</p>
+<p>完整链路：</p>
+<p>生产者服务
+-&gt; exchange
+-&gt; 根据 binding 和 routing key 路由
+-&gt; queue
+-&gt; 下游服务作为 consumer 订阅 queue
+-&gt; 处理成功后 ack</p>
+<p>之前一直把 consumer 想成 MQ 自己的一部分，所以越看越乱。换成“我的程序在消费队列”之后就顺了。</p>
+
+  </div>
+</article>
+
+  </main>
+
+  <footer class="footer">
+    <span>慢慢写，慢慢改。</span>
+  </footer>
+  <script src="/static/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{{ define "content" }}
+<article class="article">
+  <a class="back-link" href="/notes/">← 回到 Notes</a>
+  <header class="article-head">
+    <p class="eyebrow">{{ .Note.Type }}</p>
+    <h1>{{ .Note.Title }}</h1>
+    <div class="detail-meta">
+      <span>{{ .Note.DateString }}</span>
+      <span>{{ .Note.Type }}</span>
+    </div>
+    <div class="tags">
+      {{ range .Note.Tags }}<span>{{ . }}</span>{{ end }}
+    </div>
+  </header>
+  <div class="prose">
+    {{ .Note.HTML }}
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,72 @@
+{{ define "content" }}
+<section class="home-hero">
+  <div class="intro-copy">
+    <p class="eyebrow">Personal Notebook</p>
+    <h1>Hi，我是 New。</h1>
+    <p class="lead">这里像一个小小的学习房间，用来放项目、笔记、错题和一些生活碎碎念。最近主要在学 Go 后端，也在把零散想法慢慢做成能跑起来的小项目。</p>
+    <p class="quiet-note">内容不一定都很完整。有些是已经想通的总结，有些只是当时的理解。先留下来，以后再慢慢改。</p>
+    <div class="home-actions" aria-label="quick links">
+      <a class="button" href="/projects/">Projects</a>
+      <a class="button" href="/notes/">Notes</a>
+      <a class="button ghost" href="https://github.com/xwh-01" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </div>
+
+  <aside class="desk-note" aria-label="current status">
+    <p class="desk-title">桌面上现在放着</p>
+    <ul>
+      <li>Go 后端的一些练习项目</li>
+      <li>刚想明白的概念和错题</li>
+      <li>还没整理完的项目复盘</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">最近在折腾</p>
+      <h2>项目还活着</h2>
+    </div>
+    <a class="section-link" href="/projects/">全部项目</a>
+  </div>
+  <div class="mini-records">
+    {{ range $index, $project := .Projects }}
+      {{ if lt $index 2 }}
+      <article class="mini-record reveal">
+        <div class="card-meta">{{ $project.DateString }} · {{ $project.Status }}</div>
+        <h3><a href="/projects/{{ $project.Slug }}/">{{ $project.Title }}</a></h3>
+        <p>{{ $project.Description }}</p>
+        <div class="tags">
+          {{ range $project.Tech }}<span>{{ . }}</span>{{ end }}
+        </div>
+      </article>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <p class="section-kicker">最近写下</p>
+      <h2>一些笔记和错题</h2>
+    </div>
+    <a class="section-link" href="/notes/">全部 notes</a>
+  </div>
+  <div class="list">
+    {{ range $index, $note := .Notes }}
+      {{ if lt $index 5 }}
+      <article class="note-row reveal">
+        <div>
+          <div class="card-meta">{{ $note.DateString }} · {{ $note.Type }}</div>
+          <h3><a href="/notes/{{ $note.Slug }}/">{{ $note.Title }}</a></h3>
+          <p>{{ $note.Summary }}</p>
+        </div>
+        <span class="pill">{{ $note.Type }}</span>
+      </article>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

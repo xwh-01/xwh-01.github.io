@@ -1,0 +1,71 @@
+(function () {
+  document.documentElement.classList.add("js");
+
+  document.querySelectorAll('a[href^="/"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const nextURL = new URL(link.href);
+      if (nextURL.origin !== window.location.origin || nextURL.href === window.location.href) {
+        return;
+      }
+
+      event.preventDefault();
+      document.body.classList.add("is-leaving");
+      window.setTimeout(() => {
+        window.location.href = nextURL.href;
+      }, 170);
+    });
+  });
+
+  const filters = document.querySelectorAll("[data-type]");
+  const cards = document.querySelectorAll("[data-note-type]");
+
+  if (!filters.length || !cards.length) {
+    return;
+  }
+
+  function applyFilter(type) {
+    document.body.classList.add("is-filtering");
+
+    cards.forEach((card) => {
+      const visible = type === "all" || card.dataset.noteType === type;
+      if (visible) {
+        card.hidden = false;
+        requestAnimationFrame(() => card.classList.remove("is-hiding"));
+      } else {
+        card.classList.add("is-hiding");
+        window.setTimeout(() => {
+          if (card.classList.contains("is-hiding")) {
+            card.hidden = true;
+          }
+        }, 180);
+      }
+    });
+
+    filters.forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.type === type);
+    });
+
+    const url = new URL(window.location.href);
+    if (type === "all") {
+      url.searchParams.delete("type");
+    } else {
+      url.searchParams.set("type", type);
+    }
+    window.history.replaceState({}, "", url);
+
+    window.setTimeout(() => {
+      document.body.classList.remove("is-filtering");
+    }, 220);
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => applyFilter(button.dataset.type));
+  });
+
+  const initial = new URLSearchParams(window.location.search).get("type") || "all";
+  applyFilter(initial);
+})();
