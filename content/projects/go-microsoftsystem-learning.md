@@ -6,6 +6,7 @@ repo: "https://github.com/xwh-01/go-microsoftsystem-learning"
 status: "慢慢补"
 tech: ["Go", "gRPC", "Docker", "PostgreSQL"]
 date: "2026-06-26"
+cover: "/static/images/go-microservice-cover.svg"
 ---
 
 ## 项目想练什么

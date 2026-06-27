@@ -12,6 +12,11 @@
       {{ range .Note.Tags }}<span>{{ . }}</span>{{ end }}
     </div>
   </header>
+  {{ if .Note.Image }}
+  <figure class="article-image" data-soft-image>
+    <img src="{{ .Note.Image }}" alt="{{ .Note.Title }} image" loading="lazy" decoding="async">
+  </figure>
+  {{ end }}
   <div class="prose">
     {{ .Note.HTML }}
   </div>

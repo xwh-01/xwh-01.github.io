@@ -27,27 +27,31 @@
 <article class="article">
   <a class="back-link" href="/notes/">← 回到 Notes</a>
   <header class="article-head">
-    <p class="eyebrow">学习</p>
-    <h1>MQ 里 consumer 到底是谁</h1>
+    <p class="eyebrow">瀛︿範</p>
+    <h1>MQ 閲?consumer 鍒板簳鏄皝</h1>
     <div class="detail-meta">
       <span>2026-06-27</span>
-      <span>学习</span>
+      <span>瀛︿範</span>
     </div>
     <div class="tags">
-      <span>MQ</span><span>RabbitMQ</span><span>后端</span>
+      <span>MQ</span><span>RabbitMQ</span><span>鍚庣</span>
     </div>
   </header>
+  
+  <figure class="article-image" data-soft-image>
+    <img src="/static/images/mq-consumer-note.svg" alt="MQ 閲?consumer 鍒板簳鏄皝 image" loading="lazy" decoding="async">
+  </figure>
+  
   <div class="prose">
-    <p>今天终于搞清楚了：</p>
-<p>consumer 不是 MQ 内部凭空冒出来的东西，而是我的下游服务去订阅 queue。</p>
-<p>完整链路：</p>
-<p>生产者服务
--&gt; exchange
--&gt; 根据 binding 和 routing key 路由
+    <p>浠婂ぉ缁堜簬鎼炴竻妤氫簡锛?
+consumer 涓嶆槸 MQ 鍐呴儴鍑┖鍐掑嚭鏉ョ殑涓滆タ锛岃€屾槸鎴戠殑涓嬫父鏈嶅姟鍘昏闃?queue銆?
+瀹屾暣閾捐矾锛?
+鐢熶骇鑰呮湇鍔?-&gt; exchange
+-&gt; 鏍规嵁 binding 鍜?routing key 璺敱
 -&gt; queue
--&gt; 下游服务作为 consumer 订阅 queue
--&gt; 处理成功后 ack</p>
-<p>之前一直把 consumer 想成 MQ 自己的一部分，所以越看越乱。换成“我的程序在消费队列”之后就顺了。</p>
+-&gt; 涓嬫父鏈嶅姟浣滀负 consumer 璁㈤槄 queue
+-&gt; 澶勭悊鎴愬姛鍚?ack</p>
+<p>涔嬪墠涓€鐩存妸 consumer 鎯虫垚 MQ 鑷繁鐨勪竴閮ㄥ垎锛屾墍浠ヨ秺鐪嬭秺涔便€傛崲鎴愨€滄垜鐨勭▼搴忓湪娑堣垂闃熷垪鈥濅箣鍚庡氨椤轰簡銆?</p>
 
   </div>
 </article>

@@ -14,7 +14,12 @@
 
 <section class="note-stack">
   {{ range .Notes }}
-  <article class="note-slip reveal" data-note-type="{{ .Type }}">
+  <article class="note-slip" data-reveal data-note-type="{{ .Type }}">
+    {{ if .Image }}
+    <figure class="note-image" data-soft-image>
+      <img src="{{ .Image }}" alt="{{ .Title }} image" loading="lazy" decoding="async">
+    </figure>
+    {{ end }}
     <div class="card-meta">{{ .DateString }} · {{ .Type }}</div>
     <h2><a href="/notes/{{ .Slug }}/">{{ .Title }}</a></h2>
     <p>{{ .Summary }}</p>

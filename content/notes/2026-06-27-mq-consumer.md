@@ -1,23 +1,20 @@
----
-title: "MQ 里 consumer 到底是谁"
+﻿---
+title: "MQ 閲?consumer 鍒板簳鏄皝"
 slug: "mq-consumer"
 date: "2026-06-27"
-type: "学习"
-tags: ["MQ", "RabbitMQ", "后端"]
+type: "瀛︿範"
+tags: ["MQ", "RabbitMQ", "鍚庣"]
 summary: "今天终于搞清楚 consumer 不是 MQ 里凭空冒出来的，而是我的下游服务订阅 queue。"
+image: "/static/images/mq-consumer-note.svg"
 ---
 
-今天终于搞清楚了：
-
-consumer 不是 MQ 内部凭空冒出来的东西，而是我的下游服务去订阅 queue。
-
-完整链路：
-
-生产者服务
--> exchange
--> 根据 binding 和 routing key 路由
+浠婂ぉ缁堜簬鎼炴竻妤氫簡锛?
+consumer 涓嶆槸 MQ 鍐呴儴鍑┖鍐掑嚭鏉ョ殑涓滆タ锛岃€屾槸鎴戠殑涓嬫父鏈嶅姟鍘昏闃?queue銆?
+瀹屾暣閾捐矾锛?
+鐢熶骇鑰呮湇鍔?-> exchange
+-> 鏍规嵁 binding 鍜?routing key 璺敱
 -> queue
--> 下游服务作为 consumer 订阅 queue
--> 处理成功后 ack
+-> 涓嬫父鏈嶅姟浣滀负 consumer 璁㈤槄 queue
+-> 澶勭悊鎴愬姛鍚?ack
 
-之前一直把 consumer 想成 MQ 自己的一部分，所以越看越乱。换成“我的程序在消费队列”之后就顺了。
+涔嬪墠涓€鐩存妸 consumer 鎯虫垚 MQ 鑷繁鐨勪竴閮ㄥ垎锛屾墍浠ヨ秺鐪嬭秺涔便€傛崲鎴愨€滄垜鐨勭▼搴忓湪娑堣垂闃熷垪鈥濅箣鍚庡氨椤轰簡銆?

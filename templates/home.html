@@ -1,5 +1,5 @@
 {{ define "content" }}
-<section class="home-hero">
+<section class="home-hero" data-reveal>
   <div class="intro-copy">
     <p class="eyebrow">Personal Notebook</p>
     <h1>Hi，我是 New。</h1>
@@ -12,17 +12,13 @@
     </div>
   </div>
 
-  <aside class="desk-note" aria-label="current status">
-    <p class="desk-title">桌面上现在放着</p>
-    <ul>
-      <li>Go 后端的一些练习项目</li>
-      <li>刚想明白的概念和错题</li>
-      <li>还没整理完的项目复盘</li>
-    </ul>
-  </aside>
+  <figure class="hero-photo" data-soft-image>
+    <img src="/static/images/home-room.png" alt="学习桌面上的笔记本和电脑" loading="eager" decoding="async">
+    <figcaption>桌面上现在放着一些项目、笔记和还没整理完的想法。</figcaption>
+  </figure>
 </section>
 
-<section class="section">
+<section class="section" data-reveal>
   <div class="section-head">
     <div>
       <p class="section-kicker">最近在折腾</p>
@@ -33,7 +29,7 @@
   <div class="mini-records">
     {{ range $index, $project := .Projects }}
       {{ if lt $index 2 }}
-      <article class="mini-record reveal">
+      <article class="mini-record" data-reveal>
         <div class="card-meta">{{ $project.DateString }} · {{ $project.Status }}</div>
         <h3><a href="/projects/{{ $project.Slug }}/">{{ $project.Title }}</a></h3>
         <p>{{ $project.Description }}</p>
@@ -46,7 +42,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-reveal>
   <div class="section-head">
     <div>
       <p class="section-kicker">最近写下</p>
@@ -57,7 +53,7 @@
   <div class="list">
     {{ range $index, $note := .Notes }}
       {{ if lt $index 5 }}
-      <article class="note-row reveal">
+      <article class="note-row" data-reveal>
         <div>
           <div class="card-meta">{{ $note.DateString }} · {{ $note.Type }}</div>
           <h3><a href="/notes/{{ $note.Slug }}/">{{ $note.Title }}</a></h3>

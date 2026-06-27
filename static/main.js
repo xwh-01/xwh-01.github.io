@@ -1,6 +1,47 @@
 (function () {
   document.documentElement.classList.add("js");
 
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".mini-records, .record-list, .note-stack, .list").forEach((list) => {
+    list.querySelectorAll(":scope > [data-reveal]").forEach((item, index) => {
+      item.style.setProperty("--reveal-delay", `${index * 50}ms`);
+    });
+  });
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.12,
+      },
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  }
+
+  document.querySelectorAll("[data-soft-image] img").forEach((image) => {
+    image.addEventListener("error", () => {
+      const wrapper = image.closest("[data-soft-image]");
+      if (wrapper) {
+        wrapper.classList.add("image-missing");
+      }
+    });
+  });
+
   document.querySelectorAll('a[href^="/"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {

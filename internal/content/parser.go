@@ -25,6 +25,7 @@ type projectFrontMatter struct {
 	Status      string   `yaml:"status"`
 	Tech        []string `yaml:"tech"`
 	Date        string   `yaml:"date"`
+	Cover       string   `yaml:"cover"`
 }
 
 type noteFrontMatter struct {
@@ -34,6 +35,7 @@ type noteFrontMatter struct {
 	Type    string   `yaml:"type"`
 	Tags    []string `yaml:"tags"`
 	Summary string   `yaml:"summary"`
+	Image   string   `yaml:"image"`
 }
 
 var markdown = goldmark.New(
@@ -141,6 +143,7 @@ func parseProject(path string) (Project, error) {
 		Tech:        fm.Tech,
 		Date:        date,
 		DateString:  fm.Date,
+		Cover:       fm.Cover,
 		HTML:        template.HTML(htmlBody),
 	}, nil
 }
@@ -181,11 +184,13 @@ func parseNote(path string) (Note, error) {
 		Type:       fm.Type,
 		Tags:       fm.Tags,
 		Summary:    fm.Summary,
+		Image:      fm.Image,
 		HTML:       template.HTML(htmlBody),
 	}, nil
 }
 
 func splitFrontMatter(raw []byte) ([]byte, []byte, error) {
+	raw = bytes.TrimPrefix(raw, []byte{0xEF, 0xBB, 0xBF})
 	raw = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
 	if !bytes.HasPrefix(raw, []byte("---\n")) {
 		return nil, nil, fmt.Errorf("missing front matter block starting with ---")

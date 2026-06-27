@@ -6,6 +6,7 @@ repo: "https://github.com/xwh-01/reliable-webhook"
 status: "持续改进中"
 tech: ["Go", "MySQL", "Prometheus"]
 date: "2026-06-27"
+cover: "/static/images/reliable-webhook-cover.svg"
 ---
 
 ## 为什么做

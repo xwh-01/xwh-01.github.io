@@ -14,6 +14,7 @@ type Project struct {
 	Tech        []string
 	Date        time.Time
 	DateString  string
+	Cover       string
 	HTML        template.HTML
 }
 
@@ -25,5 +26,6 @@ type Note struct {
 	Type       string
 	Tags       []string
 	Summary    string
+	Image      string
 	HTML       template.HTML
 }

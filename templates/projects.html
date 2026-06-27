@@ -7,7 +7,12 @@
 
 <section class="record-list">
   {{ range .Projects }}
-  <article class="project-record reveal">
+  <article class="project-record" data-reveal>
+    {{ if .Cover }}
+    <figure class="record-cover" data-soft-image>
+      <img src="{{ .Cover }}" alt="{{ .Title }} cover" loading="lazy" decoding="async">
+    </figure>
+    {{ end }}
     <div class="card-meta">{{ .DateString }} · {{ .Status }}</div>
     <h2><a href="/projects/{{ .Slug }}/">{{ .Title }}</a></h2>
     <p>{{ .Description }}</p>
