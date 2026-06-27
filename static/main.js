@@ -69,20 +69,37 @@
   }
 
   function applyFilter(type) {
-    document.body.classList.add("is-filtering");
-
     cards.forEach((card) => {
       const visible = type === "all" || card.dataset.noteType === type;
       if (visible) {
         card.hidden = false;
-        requestAnimationFrame(() => card.classList.remove("is-hiding"));
+        requestAnimationFrame(() => {
+          card.classList.remove("is-hiding");
+        });
       } else {
+        if (card.hidden) {
+          return;
+        }
+
         card.classList.add("is-hiding");
-        window.setTimeout(() => {
+
+        const hideAfterTransition = (event) => {
+          if (event.propertyName !== "opacity") {
+            return;
+          }
+          card.removeEventListener("transitionend", hideAfterTransition);
           if (card.classList.contains("is-hiding")) {
             card.hidden = true;
           }
-        }, 180);
+        };
+
+        card.addEventListener("transitionend", hideAfterTransition);
+        window.setTimeout(() => {
+          card.removeEventListener("transitionend", hideAfterTransition);
+          if (card.classList.contains("is-hiding")) {
+            card.hidden = true;
+          }
+        }, 560);
       }
     });
 
@@ -97,10 +114,6 @@
       url.searchParams.set("type", type);
     }
     window.history.replaceState({}, "", url);
-
-    window.setTimeout(() => {
-      document.body.classList.remove("is-filtering");
-    }, 220);
   }
 
   filters.forEach((button) => {

@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New 的个人小站</title>
+  <meta name="description" content="项目、笔记、错题和一些生活碎碎念。">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="main navigation">
+      <a class="brand" href="/">New's Room</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/notes/">Notes</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/xwh-01" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    
+<article class="article">
+  <a class="back-link" href="/notes/">← 回到 Notes</a>
+  <header class="article-head">
+    <p class="eyebrow">错题</p>
+    <h1>课程表接口的一个空值 bug</h1>
+    <div class="detail-meta">
+      <span>2026-06-27</span>
+      <span>错题</span>
+    </div>
+    <div class="tags">
+      <span>Go</span><span>接口</span><span>空值</span>
+    </div>
+  </header>
+  
+  <div class="prose">
+    <p>今天调课程表接口的时候，列表能返回，但是前端有一列一直是空的。</p>
+<p>排了一圈才发现：后端结构体里字段名写了，但是查询的时候没把对应列扫进去。</p>
+<h2 id="heading">当时怎么错的</h2>
+<ul>
+<li>只看到了接口返回 200</li>
+<li>没认真检查 JSON 每个字段</li>
+<li>前端显示空的时候，第一反应还以为是样式问题</li>
+</ul>
+<h2 id="heading-1">以后怎么避免</h2>
+<ul>
+<li>写完接口先看完整响应</li>
+<li>数据库查询字段和结构体字段一起检查</li>
+<li>空值不是小事，可能是链路里某一步没接上</li>
+</ul>
+
+  </div>
+</article>
+
+  </main>
+
+  <footer class="footer">
+    <span>慢慢写，慢慢改。</span>
+  </footer>
+  <script src="/static/main.js"></script>
+</body>
+</html>

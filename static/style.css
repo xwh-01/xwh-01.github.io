@@ -16,6 +16,8 @@
 }
 
 html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
 
@@ -508,6 +510,7 @@ p {
 
 .note-slip.is-hiding {
   opacity: 0;
+  transform: translateY(14px);
   pointer-events: none;
 }
 

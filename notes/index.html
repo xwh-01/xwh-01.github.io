@@ -1,0 +1,88 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New 的个人小站</title>
+  <meta name="description" content="项目、笔记、错题和一些生活碎碎念。">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="main navigation">
+      <a class="brand" href="/">New's Room</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/notes/">Notes</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/xwh-01" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    
+<section class="page-title">
+  <p class="eyebrow">Notes</p>
+  <h1>随手记下的东西</h1>
+  <p>这里像一本一直在写的本子。学习、错题、项目复盘、生活状态都可以放进来，不一定完整，但尽量真实。</p>
+</section>
+
+<section class="filters" aria-label="note filters">
+  <button class="filter is-active" data-type="all" type="button">全部</button>
+  <button class="filter" data-type="学习" type="button">学习</button>
+  <button class="filter" data-type="错题" type="button">错题</button>
+  <button class="filter" data-type="生活" type="button">生活</button>
+</section>
+
+<section class="note-stack">
+  
+  <article class="note-slip" data-reveal data-note-type="错题">
+    
+    <div class="card-meta">2026-06-27 · 错题</div>
+    <h2><a href="/notes/course-schedule-bug/">课程表接口的一个空值 bug</a></h2>
+    <p>今天被一个空字段卡了一会儿，问题不大，但提醒我返回结构要先想清楚。</p>
+    <div class="tags">
+      <span>Go</span><span>接口</span><span>空值</span>
+    </div>
+    <a class="read-link" href="/notes/course-schedule-bug/">翻开这篇</a>
+  </article>
+  
+  <article class="note-slip" data-reveal data-note-type="瀛︿範">
+    
+    <figure class="note-image" data-soft-image>
+      <img src="/static/images/mq-consumer-note.svg" alt="MQ 閲?consumer 鍒板簳鏄皝 image" loading="lazy" decoding="async">
+    </figure>
+    
+    <div class="card-meta">2026-06-27 · 瀛︿範</div>
+    <h2><a href="/notes/mq-consumer/">MQ 閲?consumer 鍒板簳鏄皝</a></h2>
+    <p>今天终于搞清楚 consumer 不是 MQ 里凭空冒出来的，而是我的下游服务订阅 queue。</p>
+    <div class="tags">
+      <span>MQ</span><span>RabbitMQ</span><span>鍚庣</span>
+    </div>
+    <a class="read-link" href="/notes/mq-consumer/">翻开这篇</a>
+  </article>
+  
+  <article class="note-slip" data-reveal data-note-type="生活">
+    
+    <div class="card-meta">2026-06-27 · 生活</div>
+    <h2><a href="/notes/random-life/">今天把桌面稍微收拾了一下</a></h2>
+    <p>桌面干净一点之后，打开编辑器都没那么烦了。</p>
+    <div class="tags">
+      <span>日常</span><span>碎碎念</span>
+    </div>
+    <a class="read-link" href="/notes/random-life/">翻开这篇</a>
+  </article>
+  
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <span>慢慢写，慢慢改。</span>
+  </footer>
+  <script src="/static/main.js"></script>
+</body>
+</html>
