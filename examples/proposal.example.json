@@ -1,0 +1,38 @@
+{
+  "status": "draft",
+  "approvedByUser": false,
+  "identity": {
+    "title": "My Personal Workbench",
+    "language": "zh-CN"
+  },
+  "workflows": [
+    {
+      "id": "content-studio",
+      "name": "Content Studio",
+      "kicker": "MAKE",
+      "description": "Research, write, design, publish and review content.",
+      "residentAsset": "/assets/workspace/residents/space-01-brown-fish.png",
+      "keywords": ["content", "video", "writing", "cover"],
+      "pathHints": ["Content"],
+      "stages": [
+        { "id": "ideas", "name": "Ideas", "keywords": ["idea", "topic", "research"] },
+        { "id": "script", "name": "Script", "keywords": ["script", "outline"] },
+        { "id": "visual", "name": "Visual", "keywords": ["cover", "design"] },
+        { "id": "publish", "name": "Publish", "keywords": ["publish", "caption"] },
+        { "id": "review", "name": "Review", "keywords": ["analytics", "review"] }
+      ],
+      "fixedWindows": []
+    }
+  ],
+  "skillCategories": [],
+  "assets": [],
+  "vibeProjects": [],
+  "threadTitles": {},
+  "skillOverrides": {},
+  "starredSkills": [],
+  "visual": {
+    "direction": "layered-rural-map",
+    "backgroundAssetsAuthorized": false
+  },
+  "unresolvedLinks": []
+}

@@ -1,0 +1,23 @@
+Use case: background-extraction
+Asset type: transparent full-body character for an interactive anime map
+
+Input images:
+- Image 1: identity reference for the Little Fox only. Preserve the fox ears, single fluffy tail, sandy blond hair, brown summer kimono, muted green obi, sandals, and cheerful childlike face.
+
+Primary request:
+Create the Little Fox in a natural full-body mountain-path pose. The child takes a small eager step forward, one hand raised in a friendly wave and the other lightly balancing the sleeve. The fox tail curves behind without merging into the kimono. The expression is bright but gentle.
+
+Style/medium:
+Clean 2D Japanese TV anime character art matching a bright summer countryside background: confident dark linework, flat color shapes, two-step cel shading, restrained highlights, and warm upper-right light. No painterly texture.
+
+Composition/framing:
+Complete body from both ears to both sandals and the tail tip. Three-quarter view, believable balance on a shared horizontal ground baseline, generous padding.
+
+Scene/backdrop:
+Perfectly flat solid #ff00ff chroma-key background for local background removal. The backdrop must be one uniform color with no floor plane, shadows, gradients, texture, reflections, or lighting variation.
+
+Constraints:
+Do not use #ff00ff in the character. No cast shadow, glow, text, logo, watermark, square frame, white border, clipped ears, clipped fingers, clipped sandals, clipped tail, transparent holes, extra tails, or extra limbs.
+
+Avoid:
+Portrait crop, T-pose, rigid symmetry, floating, chibi redesign, oversized head, painterly rendering, and mismatched lighting.

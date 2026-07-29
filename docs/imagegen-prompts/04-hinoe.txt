@@ -1,0 +1,23 @@
+Use case: background-extraction
+Asset type: transparent full-body character for an interactive anime map
+
+Input images:
+- Image 1: identity reference for Hinoe only. Preserve the short indigo-blue hair covering one eye, elegant purple kimono, paper charms, long smoking pipe, and composed adult yokai expression.
+
+Primary request:
+Create Hinoe in a natural full-body shrine-path stance. She stands in a relaxed three-quarter pose with one sandal a small step forward, one hand holding the long pipe away from the body, and the kimono hem settling naturally around both feet. Give her a subtle knowing smile and a slight summer-breeze movement in the sleeve.
+
+Style/medium:
+Clean 2D Japanese TV anime character art matching a bright summer countryside background: confident dark linework, flat color shapes, two-step cel shading, restrained highlights, and warm upper-right light. No painterly texture.
+
+Composition/framing:
+Complete body from hair to both sandals and pipe tip. Natural center of gravity, horizontal ground baseline, generous padding. Hands and feet must be anatomically complete.
+
+Scene/backdrop:
+Perfectly flat solid #00ff00 chroma-key background for local background removal. The backdrop must be one uniform color with no floor plane, shadows, gradients, texture, reflections, or lighting variation.
+
+Constraints:
+Do not use #00ff00 in the character. No smoke, cast shadow, glow, text, logo, watermark, square frame, white border, clipped hair, clipped pipe, clipped hands, clipped sandals, transparent holes, or extra objects.
+
+Avoid:
+Portrait crop, rigid front-facing fashion pose, floating, missing feet, malformed fingers, painterly rendering, and inconsistent line weight.

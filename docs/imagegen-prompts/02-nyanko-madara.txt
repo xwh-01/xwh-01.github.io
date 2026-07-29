@@ -1,0 +1,23 @@
+Use case: background-extraction
+Asset type: transparent full-body character group for an interactive anime map
+
+Input images:
+- Image 1: identity reference for Nyanko-sensei and Madara only. Preserve the round calico cat face, red forehead mark, collar bell, and Madara's large white guardian-beast features.
+
+Primary request:
+Create one natural two-character scene pose featuring Nyanko-sensei and Madara together. Nyanko-sensei walks in the foreground with one paw lightly raised and a pleased expression. Madara stands in a relaxed three-quarter guardian pose behind and slightly to the right, lowering the head toward Nyanko-sensei. Their gaze and spacing must make them read as one encounter, never as two images stacked vertically.
+
+Style/medium:
+Clean 2D Japanese TV anime character art matching a bright summer countryside background: confident dark linework, flat color shapes, two-step cel shading, restrained highlights, and warm upper-right light. No painterly texture.
+
+Composition/framing:
+Complete bodies from ears to paws, with all legs and tails visible. Three-quarter view. Shared horizontal ground baseline with believable weight and contact points. Generous transparent padding around the silhouette.
+
+Scene/backdrop:
+Perfectly flat solid #00ff00 chroma-key background for local background removal. The backdrop must be one uniform color with no floor plane, shadows, gradients, texture, reflections, or lighting variation.
+
+Constraints:
+Do not use #00ff00 in either character. No cast shadow, contact shadow, glow, text, logo, watermark, square frame, white border, clipped ears, clipped paws, transparent holes, or extra creatures.
+
+Avoid:
+Portrait crop, poster pose, chibi redesign, realistic fur, mismatched line weight, vertical stacking, floating, and fused limbs.

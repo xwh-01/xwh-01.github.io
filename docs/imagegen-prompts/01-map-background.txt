@@ -1,0 +1,23 @@
+Use case: stylized-concept
+Asset type: full-bleed interactive web map background, 16:9 landscape
+
+Primary request:
+Create one continuous rural Japanese valley in summer for a polished supernatural slice-of-life TV anime map. The image must feel like a single animation establishing shot that can be explored horizontally.
+
+Scene/backdrop:
+Include all of these recognizable destinations in one connected landscape: the Fujiwara family house with a wooden veranda, an eastern cedar forest with an ancient tree, Yatsuhara shrine with a vermilion torii and stone lanterns, a clear river with a small wooden bridge, reflective rice paddies, a modest mountain hut, distant blue-green mountains, and a bright summer sky with cumulus clouds. Dirt paths and the river must connect the destinations naturally.
+
+Composition/framing:
+Wide 16:9 high-oblique landscape view, not top-down and not isometric. Place the ancient forest in the upper-left, the Fujiwara house around center-left, the shrine in the upper-right, and the mountain hut in the lower-right. Leave four clear, naturally grounded standing areas for separate character sprites near those destinations. Keep the main silhouette of every building, the bridge, and the paths unobstructed.
+
+Style/medium:
+Clean two-dimensional Japanese television animation background. Crisp hand-inked contours, flat color groups, two-step cel shadows, simplified but expressive foliage, clear atmospheric perspective, soft gouache-like background texture, and restrained detail. Gentle nostalgic supernatural mood.
+
+Lighting/mood:
+Fresh late-summer afternoon. Warm sunlight from the upper-right, cool blue-green distance haze, luminous paddies and river reflections, airy sky, calm and welcoming.
+
+Constraints:
+Background only. No people, no yokai, no animals, no embedded character silhouettes, no text, no labels, no signboards, no map pins, no UI, no border, no logo, and no watermark.
+
+Avoid:
+Photorealistic digital painting, game concept art, 3D, isometric map, collage, four-panel composition, chibi environment, excessive micro-detail, muddy colors, painterly noise, and AI artifact texture.

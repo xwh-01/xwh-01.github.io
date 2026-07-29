@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+.tmp-tests/
+
+# Local/private notebook state is never published.
+notebook/
+onboarding/
+data/*
+!data/site-content.json
+
+# Recoverable local history stays outside the hosting source.
+archive/*
+!archive/README.md
+docs/acceptance/*.png
+github-pages-dist/

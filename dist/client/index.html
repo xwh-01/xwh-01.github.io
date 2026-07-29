@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#243329" />
+    <meta name="description" content="New 的个人知识站：笔记、项目、问题解决记录，以及值得反复使用的 Skills 与 Git 仓库。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="New 的友人帐 · 个人知识站" />
+    <meta property="og:description" content="笔记、项目、问题解决、Skills 与 Git，都在这张地图上各自有一间工作室。" />
+    <meta property="og:image" content="__SITE_ORIGIN__/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__SITE_ORIGIN__/og.png" />
+    <title>New 的友人帐 · 笔记、项目与解决记录</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app" aria-live="polite">
+      <div class="boot-screen" role="status">
+        <span class="boot-mark" aria-hidden="true">闻</span>
+        <p>正在翻开手记</p>
+      </div>
+    </main>
+
+    <div id="transitionVeil" class="transition-veil" aria-hidden="true">
+      <div class="ritual-destination"></div>
+      <div class="ritual-shade"></div>
+      <div class="ritual-stage">
+        <div class="ritual-portrait">
+          <img src="/assets/ayakashi/natsume.png" alt="" />
+          <span class="ritual-breath" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="name-page">
+          <span>友 人 帐</span>
+          <strong data-ritual-name>名</strong>
+          <i></i><i></i><i></i>
+        </div>
+        <div class="ritual-arrival">
+          <img data-ritual-character src="/assets/ayakashi/nyanko.png" alt="" />
+          <small>名 字 所 往 之 处</small>
+          <strong data-ritual-place>妖怪的居所</strong>
+        </div>
+      </div>
+      <div class="return-wash"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="confirmDialog" class="confirm-dialog">
+      <form method="dialog">
+        <header>
+          <span class="dialog-seal" aria-hidden="true">封</span>
+          <div>
+            <small>PERMANENT DELETE</small>
+            <h2>永久删除手记</h2>
+          </div>
+        </header>
+        <p id="confirmMessage"></p>
+        <label for="confirmInput">输入完整标题</label>
+        <input id="confirmInput" autocomplete="off" />
+        <div class="dialog-actions">
+          <button class="text-button" value="cancel">取消</button>
+          <button id="confirmDeleteBtn" class="danger-button" value="default" type="button">永久删除</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/vendor/marked.umd.js"></script>
+    <script src="/vendor/purify.min.js"></script>
+    <script src="/vendor/lucide.min.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

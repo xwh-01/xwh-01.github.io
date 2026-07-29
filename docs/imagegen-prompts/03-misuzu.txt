@@ -1,0 +1,23 @@
+Use case: background-extraction
+Asset type: transparent full-body character for an interactive anime map
+
+Input images:
+- Image 1: identity reference for Misuzu only. Preserve the long dark horse-like face, pale horn, very long pale rose-gray mane, gold bells, lavender robe accents, and imposing yokai silhouette.
+
+Primary request:
+Create Misuzu as a complete, recognizable full-body forest guardian. Use a calm three-quarter walking stance with the front leg placed firmly on the ground, the long mane flowing gently behind, and the head lowered slightly toward the viewer. The pose must show a coherent torso, four grounded limbs, and a readable tail/mane silhouette rather than a giant head portrait.
+
+Style/medium:
+Clean 2D Japanese TV anime character art matching a bright summer countryside background: confident dark linework, flat color shapes, two-step cel shading, restrained highlights, and warm upper-right light. No painterly texture.
+
+Composition/framing:
+Complete body from horn and mane to every hoof. Three-quarter view. Natural weight, consistent anatomy, horizontal ground baseline, generous padding.
+
+Scene/backdrop:
+Perfectly flat solid #00ff00 chroma-key background for local background removal. The backdrop must be one uniform color with no floor plane, shadows, gradients, texture, reflections, or lighting variation.
+
+Constraints:
+Do not use #00ff00 in the character. No cast shadow, glow, text, logo, watermark, square frame, white border, clipped horn, clipped mane, clipped hooves, transparent holes, extra heads, or extra limbs.
+
+Avoid:
+Headshot, bust crop, oversized face, photorealistic horse, floating, tangled anatomy, poster composition, and mismatched lighting.

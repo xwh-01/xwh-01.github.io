@@ -1,0 +1,21 @@
+{
+  "name": "mountain-tales-notebook",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-public-site.mjs",
+    "build:github-pages": "node scripts/build-github-pages.mjs",
+    "mcp": "node mcp/notebook-server.mjs",
+    "test": "node --test"
+  },
+  "description": "友人帐风格的个人知识站：分享笔记、项目、问题解决记录、Skills 与 Git 资源。",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "dompurify": "^3.4.12",
+    "lucide": "^1.27.0",
+    "marked": "^18.0.7",
+    "zod": "^4.4.3"
+  }
+}

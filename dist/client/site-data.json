@@ -1,0 +1,230 @@
+{
+  "profile": {
+    "name": "New",
+    "monogram": "N",
+    "eyebrow": "NEW · PERSONAL KNOWLEDGE WORKBENCH",
+    "headline": "我的知识工作台",
+    "bio": "笔记、项目、问题解决、Skills 与 Git，都在这张地图上各自有一间可以进入的工作室。",
+    "location": "四个工作区持续生长",
+    "status": "每周整理更新"
+  },
+  "projects": [
+    {
+      "id": "personal-notebook",
+      "name": "友人帐 · 个人知识站",
+      "status": "持续构建",
+      "year": "2026",
+      "description": "把本地优先的 Markdown Notebook，整理成一个既适合写作，也适合公开分享的个人 Web。",
+      "technologies": [
+        "Node.js",
+        "Vanilla JS",
+        "Markdown"
+      ],
+      "highlights": [
+        "本地笔记与公开内容分离",
+        "项目、解法与资源统一入口",
+        "保留可探索的日漫乡间地图"
+      ],
+      "url": ""
+    },
+    {
+      "id": "ai-workflow",
+      "name": "可复用的 AI 工作流",
+      "status": "整理中",
+      "year": "2026",
+      "description": "把一次性的提示词、调试过程和工具组合，沉淀成可以重复调用的工作方法。",
+      "technologies": [
+        "Codex",
+        "Skills",
+        "Automation"
+      ],
+      "highlights": [
+        "任务目标先落成可检查标准",
+        "资料、工具与产物保持可追溯",
+        "做完后记录失败路径和复用条件"
+      ],
+      "url": ""
+    },
+    {
+      "id": "reliable-webhook",
+      "name": "reliable-webhook",
+      "status": "持续改进中",
+      "year": "2026",
+      "description": "一个用 Go 写的可靠 Webhook 投递系统，用来练习幂等接收、失败重试和可观测性。",
+      "technologies": [
+        "Go",
+        "MySQL",
+        "Prometheus"
+      ],
+      "highlights": [
+        "实现事件幂等、指数退避、死信状态和人工重放",
+        "持续判断哪些错误该重试、哪些应直接进入 dead",
+        "下一步补充 HMAC 签名、多租户和 Grafana 面板"
+      ],
+      "url": "https://github.com/xwh-01/reliable-webhook"
+    },
+    {
+      "id": "go-microsoftsystem-learning",
+      "name": "go-microsoftsystem-learning",
+      "status": "慢慢补",
+      "year": "2026",
+      "description": "用 Go 拆一个小型微服务系统，边写边补后端基础和工程化习惯。",
+      "technologies": [
+        "Go",
+        "gRPC",
+        "Docker",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "练习服务拆分、gRPC 调用、配置管理和本地启动",
+        "先保住可运行链路，再逐步整理模块边界",
+        "下一步补健康检查、统一错误格式和集成测试"
+      ],
+      "url": "https://github.com/xwh-01/go-microsoftsystem-learning"
+    }
+  ],
+  "solutions": [
+    {
+      "id": "safe-project-cleanup",
+      "title": "项目越做越乱时，怎样安全地整理一次",
+      "summary": "先识别真正参与运行的文件，再把历史素材移出公开目录；不直接删除，让每一步都能恢复。",
+      "problem": "运行目录混入了多轮生成稿、验收截图和旧主题资源，体积越来越大，也很难判断哪些还能删。",
+      "outcome": "公开运行目录从约 50MB 降到 16MB，旧内容集中进入 archive，测试和页面均保持正常。",
+      "tags": [
+        "项目整理",
+        "资产管理",
+        "可恢复"
+      ],
+      "date": "2026-07-29"
+    },
+    {
+      "id": "one-port-one-source",
+      "title": "本地 Web 总是打开错端口：把入口收敛到一个真相源",
+      "summary": "服务默认值、启动脚本、浏览器扩展和文档必须引用同一个端口，避免“服务正常但页面打不开”。",
+      "problem": "项目里同时存在 4177 和 4178，两份启动入口又各自维护配置。",
+      "outcome": "所有入口统一为 4178，并保留环境变量覆盖能力。",
+      "tags": [
+        "Node.js",
+        "本地开发",
+        "配置"
+      ],
+      "date": "2026-07-29"
+    },
+    {
+      "id": "production-image-assets",
+      "title": "AI 图片不只要好看，还要能进入生产",
+      "summary": "背景、地点、角色和点击层分开制作；逐项检查尺寸、透明边缘、遮挡、移动端溢出和减少动态效果。",
+      "problem": "单张效果图无法承担真实界面的响应式布局与交互，角色素材也容易出现白边、悬空和比例失真。",
+      "outcome": "页面形成六层地图结构，四个入口保持独立交互，同时兼顾键盘与低动态偏好。",
+      "tags": [
+        "ImageGen",
+        "前端",
+        "视觉验收"
+      ],
+      "date": "2026-07-29"
+    }
+  ],
+  "resources": [
+    {
+      "id": "browser-skill",
+      "type": "skill",
+      "title": "Browser Control",
+      "description": "用于真实页面的浏览、交互与验收。适合在功能完成后检查页面状态，而不是只看代码推断。",
+      "note": "常用 Skill",
+      "url": ""
+    },
+    {
+      "id": "openai-cookbook",
+      "type": "git",
+      "title": "openai/openai-cookbook",
+      "description": "OpenAI 官方示例与实践集合，适合查找 API 使用方式和可复用方案。",
+      "note": "GitHub",
+      "url": "https://github.com/openai/openai-cookbook"
+    },
+    {
+      "id": "mcp-servers",
+      "type": "git",
+      "title": "modelcontextprotocol/servers",
+      "description": "MCP 官方参考服务器集合，用来理解工具连接、资源暴露与安全边界。",
+      "note": "GitHub",
+      "url": "https://github.com/modelcontextprotocol/servers"
+    },
+    {
+      "id": "awesome-lists",
+      "type": "git",
+      "title": "sindresorhus/awesome",
+      "description": "高质量主题资源清单的入口，适合开始一项新研究时快速建立资料地图。",
+      "note": "GitHub",
+      "url": "https://github.com/sindresorhus/awesome"
+    }
+  ],
+  "notes": [
+    {
+      "id": "52eec4fa-445f-44d6-a6b1-88ef708eb17a",
+      "title": "为什么把个人笔记做成一个可以分享的网站",
+      "domain": "notes",
+      "tags": [
+        "数字花园",
+        "个人知识库",
+        "持续输出"
+      ],
+      "favorite": true,
+      "published": true,
+      "archived": false,
+      "createdAt": "2026-07-29T08:00:00.000Z",
+      "updatedAt": "2026-07-29T08:00:00.000Z",
+      "body": "# 为什么把个人笔记做成一个可以分享的网站\n\n我希望这里不只是一个“存东西”的地方。\n\n收藏夹会越来越长，项目文件会慢慢失去上下文，解决过的问题也常常在几个月后重新出现。真正有价值的，不只是最终答案，而是当时为什么做这个选择、哪些路没有走通，以及下次可以从哪里继续。\n\n所以这个网站会长期记录四类内容：\n\n## 笔记\n\n把零散输入整理成愿意再次阅读的文字。它不追求数量，而是追求在未来某一天依然有用。\n\n## 项目\n\n不只展示完成后的截图，也记录项目的目标、进度、技术选择和复盘。项目的过程往往比结果更值得保存。\n\n## 问题解决\n\n写清楚问题、判断、处理方法和结果。这样下一次遇见类似情况时，可以从上一次走完的路继续。\n\n## Skills 与 Git\n\n只留下真正使用过、愿意再次推荐的工具、Skill 和仓库，并补上一句它为什么值得收藏。\n\n这是一座缓慢生长的数字花园。内容会持续变化，但有一条规则不会变：私人草稿默认留在本地，只有主动点亮“公开”的文章才会出现在站点中。\n",
+      "excerpt": "为什么把个人笔记做成一个可以分享的网站 我希望这里不只是一个“存东西”的地方。 收藏夹会越来越长，项目文件会慢慢失去上下文，解决过的问题也常常在几个月后重新出现。真正有价值的，不只是最终答案，而是当时为什么做这个选择、哪些路没有走通，以及下次可以从哪里继续。 所以这个网站会长期记"
+    },
+    {
+      "id": "4b67f3f7-27d8-46a8-a587-42a0dff529d1",
+      "title": "课程表接口的一个空值 bug",
+      "domain": "notes",
+      "tags": [
+        "Go",
+        "接口",
+        "空值"
+      ],
+      "favorite": false,
+      "published": true,
+      "archived": false,
+      "createdAt": "2026-06-27T10:00:00.000Z",
+      "updatedAt": "2026-06-27T10:00:00.000Z",
+      "body": "# 课程表接口的一个空值 bug\n\n今天调课程表接口的时候，列表能返回，但是前端有一列一直是空的。\n\n排了一圈才发现：后端结构体里字段名写了，但是查询的时候没把对应列扫进去。\n\n## 当时怎么错的\n\n- 只看到了接口返回 200\n- 没认真检查 JSON 每个字段\n- 前端显示空的时候，第一反应还以为是样式问题\n\n## 以后怎么避免\n\n- 写完接口先看完整响应\n- 数据库查询字段和结构体字段一起检查\n- 空值不是小事，可能是链路里某一步没接上\n",
+      "excerpt": "课程表接口的一个空值 bug 今天调课程表接口的时候，列表能返回，但是前端有一列一直是空的。 排了一圈才发现：后端结构体里字段名写了，但是查询的时候没把对应列扫进去。 当时怎么错的 只看到了接口返回 200 没认真检查 JSON 每个字段 前端显示空的时候，第一反应还以为是样式问"
+    },
+    {
+      "id": "1d7f88d7-58b1-4ecb-bdb3-4b7b02f540bb",
+      "title": "MQ 里 consumer 到底是谁",
+      "domain": "notes",
+      "tags": [
+        "MQ",
+        "RabbitMQ",
+        "后端"
+      ],
+      "favorite": false,
+      "published": true,
+      "archived": false,
+      "createdAt": "2026-06-27T09:30:00.000Z",
+      "updatedAt": "2026-06-27T09:30:00.000Z",
+      "body": "# MQ 里 consumer 到底是谁\n\n今天终于搞清楚了：\n\nconsumer 不是 MQ 内部凭空冒出来的东西，而是我的下游服务去订阅 queue。\n\n完整链路：\n\n生产者服务 → exchange  \n→ 根据 binding 和 routing key 路由  \n→ queue  \n→ 下游服务作为 consumer 订阅 queue  \n→ 处理成功后 ack\n\n之前一直把 consumer 想成 MQ 自己的一部分，所以越看越乱。换成“我的程序在消费队列”之后就顺了。\n",
+      "excerpt": "MQ 里 consumer 到底是谁 今天终于搞清楚了： consumer 不是 MQ 内部凭空冒出来的东西，而是我的下游服务去订阅 queue。 完整链路： 生产者服务 → exchange → 根据 binding 和 routing key 路由 → queue → 下游服"
+    },
+    {
+      "id": "c9ca7302-5404-4456-926f-0b3dc4e612b8",
+      "title": "今天把桌面稍微收拾了一下",
+      "domain": "journal",
+      "tags": [
+        "日常",
+        "碎碎念"
+      ],
+      "favorite": false,
+      "published": true,
+      "archived": false,
+      "createdAt": "2026-06-27T09:00:00.000Z",
+      "updatedAt": "2026-06-27T09:00:00.000Z",
+      "body": "# 今天把桌面稍微收拾了一下\n\n今天没写很多代码，把桌面稍微收拾了一下。\n\n有时候不是不想学，是周围太乱，脑子还没开始就先卡住。\n\n收拾完之后打开编辑器，感觉至少愿意先写一小段。\n\n先这样，也算推进。\n",
+      "excerpt": "今天把桌面稍微收拾了一下 今天没写很多代码，把桌面稍微收拾了一下。 有时候不是不想学，是周围太乱，脑子还没开始就先卡住。 收拾完之后打开编辑器，感觉至少愿意先写一小段。 先这样，也算推进。"
+    }
+  ]
+}

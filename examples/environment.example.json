@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "agent": {
+    "id": "other",
+    "displayName": "My AI Agent",
+    "applicationName": "",
+    "openMode": "copy-prompt",
+    "threadUrlTemplate": "",
+    "newConversationUrlTemplate": "",
+    "copyPromptFallback": true
+  },
+  "scan": {
+    "projectRoots": [],
+    "knowledgeRoots": [],
+    "skillRoots": [],
+    "sessionRoots": [],
+    "bookmarkFiles": []
+  },
+  "approvedByUser": false,
+  "approvedAt": null
+}

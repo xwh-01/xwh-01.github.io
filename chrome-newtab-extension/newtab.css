@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  background: #f1ede2;
+  color: #183127;
+  font-family: "Avenir Next", "PingFang SC", sans-serif;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+}
+
+main {
+  width: min(720px, calc(100vw - 48px));
+  border-top: 5px solid #183127;
+  padding-top: 24px;
+}
+
+p {
+  color: #a3382d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+h1 {
+  margin: 20px 0;
+  font-family: "Iowan Old Style", "Songti SC", serif;
+  font-size: clamp(42px, 8vw, 92px);
+  letter-spacing: -.05em;
+}
+
+small { color: #53645c; }
