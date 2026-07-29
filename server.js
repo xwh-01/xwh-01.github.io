@@ -1129,6 +1129,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Personal AI Workbench: http://${HOST}:${PORT}`);
+  console.log(`New的笔记: http://${HOST}:${PORT}`);
   console.log(`Skill roots: ${ROOTS.join(", ")}`);
 });

@@ -1,9 +1,9 @@
 {
   "profile": {
-    "name": "New",
+    "name": "New的笔记",
     "monogram": "N",
-    "eyebrow": "NEW · PERSONAL KNOWLEDGE WORKBENCH",
-    "headline": "我的知识工作台",
+    "eyebrow": "NEW · PERSONAL NOTEBOOK",
+    "headline": "New的笔记",
     "bio": "笔记、项目、问题解决、Skills 与 Git，都在这张地图上各自有一间可以进入的工作室。",
     "location": "四个工作区持续生长",
     "status": "每周整理更新"
@@ -11,7 +11,7 @@
   "projects": [
     {
       "id": "personal-notebook",
-      "name": "友人帐 · 个人知识站",
+      "name": "New的笔记 · 个人知识站",
       "status": "持续构建",
       "year": "2026",
       "description": "把本地优先的 Markdown Notebook，整理成一个既适合写作，也适合公开分享的个人 Web。",

@@ -10,7 +10,7 @@
     "mcp": "node mcp/notebook-server.mjs",
     "test": "node --test"
   },
-  "description": "友人帐风格的个人知识站：分享笔记、项目、问题解决记录、Skills 与 Git 资源。",
+  "description": "New的笔记：分享笔记、项目、问题解决记录、Skills 与 Git 资源。",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",
     "dompurify": "^3.4.12",

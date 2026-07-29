@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Personal AI Workbench",
+  "name": "New的笔记",
   "version": "1.0.0",
-  "description": "Open Personal AI Workbench in every new Chrome tab.",
+  "description": "Open New的笔记 in every new Chrome tab.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   }

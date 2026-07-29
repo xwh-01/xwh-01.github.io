@@ -35,7 +35,7 @@ test("the personal notebook shell keeps its approved ayakashi identity and local
   const css = await readFile(path.join(appDir, "public", "styles.css"), "utf8");
   const siteContent = await readFile(path.join(appDir, "data", "site-content.json"), "utf8");
   assert.match(app, /听见名字的地方/);
-  assert.match(siteContent, /我的知识工作台/);
+  assert.match(siteContent, /New的笔记/);
   assert.match(app, /问题解决站/);
   assert.match(app, /资源中心/);
   assert.match(app, /data-toggle-published/);
