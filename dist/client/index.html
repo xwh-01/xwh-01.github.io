@@ -13,6 +13,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="__SITE_ORIGIN__/og.png" />
     <title>New的笔记 · 项目与解决记录</title>
+    <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-v4.webp" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -28,7 +29,7 @@
       <div class="ritual-shade"></div>
       <div class="ritual-stage">
         <div class="ritual-portrait">
-          <img src="/assets/ayakashi/natsume.png" alt="" />
+          <img data-ritual-portrait data-src="/assets/ayakashi/natsume.png" alt="" width="334" height="1288" decoding="async" />
           <span class="ritual-breath" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
         <div class="name-page">
@@ -37,7 +38,7 @@
           <i></i><i></i><i></i>
         </div>
         <div class="ritual-arrival">
-          <img data-ritual-character src="/assets/ayakashi/nyanko.png" alt="" />
+          <img data-ritual-character alt="" decoding="async" />
           <small>名 字 所 往 之 处</small>
           <strong data-ritual-place>妖怪的居所</strong>
         </div>
@@ -65,9 +66,9 @@
       </form>
     </dialog>
 
-    <script src="/vendor/marked.umd.js"></script>
-    <script src="/vendor/purify.min.js"></script>
-    <script src="/vendor/lucide.min.js"></script>
     <script src="/app.js" type="module"></script>
+    <script src="/vendor/marked.umd.js" defer></script>
+    <script src="/vendor/purify.min.js" defer></script>
+    <script src="/vendor/lucide.min.js" defer data-lucide-runtime></script>
   </body>
 </html>

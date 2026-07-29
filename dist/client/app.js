@@ -24,7 +24,9 @@ const LOCATIONS = [
     trueName: "斑",
     place: "藤原家的廊下",
     section: "笔记中心",
-    character: "/assets/ayakashi/generated/nyanko-madara-v4.png",
+    character: "/assets/ayakashi/generated/nyanko-madara-v4.webp",
+    width: 1536,
+    height: 1024,
     scene: "/assets/ayakashi/scene-home-3.jpg",
     className: "yokai-nyanko"
   },
@@ -34,7 +36,9 @@ const LOCATIONS = [
     trueName: "三篠",
     place: "东方之森",
     section: "项目工坊",
-    character: "/assets/ayakashi/generated/misuzu-v4.png",
+    character: "/assets/ayakashi/generated/misuzu-v4.webp",
+    width: 1536,
+    height: 1024,
     scene: "/assets/ayakashi/scene-east-4.jpg",
     className: "yokai-misuzu"
   },
@@ -44,7 +48,9 @@ const LOCATIONS = [
     trueName: "丙",
     place: "八原的夜宴",
     section: "问题解决站",
-    character: "/assets/ayakashi/generated/hinoe-v4.png",
+    character: "/assets/ayakashi/generated/hinoe-v4.webp",
+    width: 932,
+    height: 1688,
     scene: "/assets/ayakashi/scene-east-2.jpg",
     className: "yokai-hinoe"
   },
@@ -54,7 +60,9 @@ const LOCATIONS = [
     trueName: "子狐",
     place: "山里的家",
     section: "资源中心",
-    character: "/assets/ayakashi/generated/little-fox-v4.png",
+    character: "/assets/ayakashi/generated/little-fox-v4.webp",
+    width: 1022,
+    height: 1539,
     scene: "/assets/ayakashi/scene-fox-4.jpg",
     className: "yokai-fox"
   }
@@ -118,6 +126,18 @@ function renderMarkdown(body) {
 function mountIcons() {
   window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
 }
+
+document.querySelector("[data-lucide-runtime]")?.addEventListener("load", mountIcons);
+
+function warmTransitionPortrait() {
+  const portrait = document.querySelector("[data-ritual-portrait]");
+  if (portrait && !portrait.src) portrait.src = portrait.dataset.src;
+}
+
+window.addEventListener("load", () => {
+  if ("requestIdleCallback" in window) window.requestIdleCallback(warmTransitionPortrait, { timeout: 2500 });
+  else window.setTimeout(warmTransitionPortrait, 1200);
+}, { once: true });
 
 function showToast(message, tone = "default") {
   toast.textContent = message;
@@ -230,15 +250,15 @@ function renderMap() {
       <div class="map-canvas">
         <div class="map-world">
           <div class="rural-map-stage map-background-layer">
-            <img class="rural-map-art" src="/assets/ayakashi/generated/natsume-map-background-v4.png" alt="夏日山村里，古树森林、藤原家、神社、木桥、河流、稻田与山间小屋连成一片" />
+            <img class="rural-map-art" src="/assets/ayakashi/generated/natsume-map-background-v4.webp" alt="夏日山村里，古树森林、藤原家、神社、木桥、河流、稻田与山间小屋连成一片" width="1672" height="941" decoding="async" fetchpriority="high" />
           </div>
           <div class="rural-map-stage map-landmark-layer" aria-hidden="true">
-            <img class="map-landmark-art" src="/assets/ayakashi/generated/natsume-landmarks-v4.png" alt="" />
+            <img class="map-landmark-art" src="/assets/ayakashi/generated/natsume-landmarks-v4.webp" alt="" width="1672" height="941" decoding="async" fetchpriority="low" />
           </div>
           <div class="map-character-layer" aria-hidden="true">
             ${LOCATIONS.map((location) => `
               <span class="map-character-presentation character-${location.id} ${location.className}" data-location="${location.id}">
-                <img class="map-character" src="${location.character}" alt="" draggable="false" />
+                <img class="map-character" src="${location.character}" alt="" width="${location.width}" height="${location.height}" decoding="async" fetchpriority="low" draggable="false" />
               </span>
             `).join("")}
           </div>

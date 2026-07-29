@@ -47,12 +47,13 @@ test("the personal notebook shell keeps its approved ayakashi identity and local
   assert.match(app, /丙/);
   assert.match(app, /小狐狸/);
   assert.match(app, /妖怪邮驿/);
-  assert.match(app, /generated\/natsume-map-background-v4\.png/);
-  assert.match(app, /generated\/natsume-landmarks-v4\.png/);
-  assert.match(app, /generated\/nyanko-madara-v4\.png/);
-  assert.match(app, /generated\/misuzu-v4\.png/);
-  assert.match(app, /generated\/hinoe-v4\.png/);
-  assert.match(app, /generated\/little-fox-v4\.png/);
+  assert.match(html, /rel="preload"[^>]+natsume-map-background-v4\.webp/);
+  assert.match(app, /generated\/natsume-map-background-v4\.webp/);
+  assert.match(app, /generated\/natsume-landmarks-v4\.webp/);
+  assert.match(app, /generated\/nyanko-madara-v4\.webp/);
+  assert.match(app, /generated\/misuzu-v4\.webp/);
+  assert.match(app, /generated\/hinoe-v4\.webp/);
+  assert.match(app, /generated\/little-fox-v4\.webp/);
   assert.match(app, /class="map-world"/);
   for (const layer of [
     "map-background-layer",
@@ -104,4 +105,26 @@ test("the generated map and all four scene characters are production PNG assets"
     assert.equal(meta.height, contract.height, `${name} height changed`);
     assert.equal([4, 6].includes(meta.colorType), contract.alpha, `${name} alpha contract changed`);
   }
+});
+
+test("the public map uses compact WebP delivery assets", async () => {
+  const generatedDir = path.join(appDir, "public", "assets", "ayakashi", "generated");
+  const names = [
+    "natsume-map-background-v4.webp",
+    "natsume-landmarks-v4.webp",
+    "nyanko-madara-v4.webp",
+    "misuzu-v4.webp",
+    "hinoe-v4.webp",
+    "little-fox-v4.webp"
+  ];
+  let totalBytes = 0;
+
+  for (const name of names) {
+    const bytes = await readFile(path.join(generatedDir, name));
+    assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF", `${name} is not WebP`);
+    assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP", `${name} is not WebP`);
+    totalBytes += bytes.length;
+  }
+
+  assert.ok(totalBytes < 1.5 * 1024 * 1024, `optimized map assets total ${totalBytes} bytes`);
 });
