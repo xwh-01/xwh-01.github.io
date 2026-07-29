@@ -47,7 +47,9 @@ test("the personal notebook shell keeps its approved ayakashi identity and local
   assert.match(app, /丙/);
   assert.match(app, /小狐狸/);
   assert.match(app, /妖怪邮驿/);
-  assert.match(html, /rel="preload"[^>]+natsume-map-background-v4\.webp/);
+  assert.match(html, /rel="preload"[^>]+natsume-map-background-mobile-v4\.webp/);
+  assert.match(html, /lucide-subset\.min\.js/);
+  assert.doesNotMatch(html, /vendor\/lucide\.min\.js/);
   assert.match(app, /generated\/natsume-map-background-v4\.webp/);
   assert.match(app, /generated\/natsume-landmarks-v4\.webp/);
   assert.match(app, /generated\/nyanko-madara-v4\.webp/);
@@ -112,6 +114,8 @@ test("the public map uses compact WebP delivery assets", async () => {
   const names = [
     "natsume-map-background-v4.webp",
     "natsume-landmarks-v4.webp",
+    "natsume-map-background-mobile-v4.webp",
+    "natsume-landmarks-mobile-v4.webp",
     "nyanko-madara-v4.webp",
     "misuzu-v4.webp",
     "hinoe-v4.webp",

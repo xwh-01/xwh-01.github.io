@@ -135,8 +135,8 @@ function warmTransitionPortrait() {
 }
 
 window.addEventListener("load", () => {
-  if ("requestIdleCallback" in window) window.requestIdleCallback(warmTransitionPortrait, { timeout: 2500 });
-  else window.setTimeout(warmTransitionPortrait, 1200);
+  const delay = window.matchMedia("(max-width: 640px)").matches ? 4000 : 1200;
+  window.setTimeout(warmTransitionPortrait, delay);
 }, { once: true });
 
 function showToast(message, tone = "default") {
@@ -219,6 +219,15 @@ function renderMap() {
   const overview = state.overview || { total: 0, inbox: 0, favorites: 0 };
   const site = state.site || { profile: {}, notes: [], projects: [], solutions: [], resources: [] };
   const profile = site.profile || {};
+  const compactMap = window.matchMedia("(max-width: 640px)").matches;
+  const mapWidth = compactMap ? 1280 : 1672;
+  const mapHeight = compactMap ? 720 : 941;
+  const mapBackground = compactMap
+    ? "/assets/ayakashi/generated/natsume-map-background-mobile-v4.webp"
+    : "/assets/ayakashi/generated/natsume-map-background-v4.webp";
+  const mapLandmarks = compactMap
+    ? "/assets/ayakashi/generated/natsume-landmarks-mobile-v4.webp"
+    : "/assets/ayakashi/generated/natsume-landmarks-v4.webp";
   const counts = {
     notebook: site.notes?.length || 0,
     projects: site.projects?.length || 0,
@@ -250,10 +259,10 @@ function renderMap() {
       <div class="map-canvas">
         <div class="map-world">
           <div class="rural-map-stage map-background-layer">
-            <img class="rural-map-art" src="/assets/ayakashi/generated/natsume-map-background-v4.webp" alt="夏日山村里，古树森林、藤原家、神社、木桥、河流、稻田与山间小屋连成一片" width="1672" height="941" decoding="async" fetchpriority="high" />
+            <img class="rural-map-art" src="${mapBackground}" alt="夏日山村里，古树森林、藤原家、神社、木桥、河流、稻田与山间小屋连成一片" width="${mapWidth}" height="${mapHeight}" decoding="async" fetchpriority="high" />
           </div>
           <div class="rural-map-stage map-landmark-layer" aria-hidden="true">
-            <img class="map-landmark-art" src="/assets/ayakashi/generated/natsume-landmarks-v4.webp" alt="" width="1672" height="941" decoding="async" fetchpriority="low" />
+            <img class="map-landmark-art" src="${mapLandmarks}" alt="" width="${mapWidth}" height="${mapHeight}" decoding="async" fetchpriority="low" />
           </div>
           <div class="map-character-layer" aria-hidden="true">
             ${LOCATIONS.map((location) => `

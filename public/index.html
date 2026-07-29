@@ -13,7 +13,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="__SITE_ORIGIN__/og.png" />
     <title>New的笔记 · 项目与解决记录</title>
-    <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-v4.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-mobile-v4.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-v4.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -69,6 +70,6 @@
     <script src="/app.js" type="module"></script>
     <script src="/vendor/marked.umd.js" defer></script>
     <script src="/vendor/purify.min.js" defer></script>
-    <script src="/vendor/lucide.min.js" defer data-lucide-runtime></script>
+    <script src="/vendor/lucide-subset.min.js" defer data-lucide-runtime></script>
   </body>
 </html>
