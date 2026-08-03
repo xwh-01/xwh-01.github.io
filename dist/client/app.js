@@ -20,6 +20,8 @@ const DOMAINS = [
 const LOCATIONS = [
   {
     id: "notebook",
+    icon: "book-open",
+    shortLabel: "笔记",
     name: "猫咪老师",
     trueName: "斑",
     place: "藤原家的廊下",
@@ -32,6 +34,8 @@ const LOCATIONS = [
   },
   {
     id: "projects",
+    icon: "hammer",
+    shortLabel: "项目",
     name: "三篠",
     trueName: "三篠",
     place: "东方之森",
@@ -44,6 +48,8 @@ const LOCATIONS = [
   },
   {
     id: "collections",
+    icon: "route",
+    shortLabel: "解法",
     name: "丙",
     trueName: "丙",
     place: "八原的夜宴",
@@ -56,6 +62,8 @@ const LOCATIONS = [
   },
   {
     id: "helpers",
+    icon: "sparkles",
+    shortLabel: "资源",
     name: "小狐狸",
     trueName: "子狐",
     place: "山里的家",
@@ -87,6 +95,86 @@ const state = {
 
 let saveTimer = null;
 let searchTimer = null;
+
+const VIEW_ROUTES = {
+  map: "#/",
+  notebook: "#/notes",
+  projects: "#/projects",
+  collections: "#/solutions",
+  helpers: "#/resources",
+  studio: "#/studio",
+  inbox: "#/inbox"
+};
+const ROUTE_VIEWS = new Map(Object.entries(VIEW_ROUTES).map(([view, route]) => [route.slice(2), view]));
+const VISITED_DESTINATIONS_KEY = "new-notebook-visited-destinations";
+const visitedDestinations = new Set(readVisitedDestinations());
+
+function readVisitedDestinations() {
+  try {
+    const stored = JSON.parse(window.sessionStorage.getItem(VISITED_DESTINATIONS_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter((id) => LOCATIONS.some((location) => location.id === id)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberDestination(view) {
+  visitedDestinations.add(view);
+  try {
+    window.sessionStorage.setItem(VISITED_DESTINATIONS_KEY, JSON.stringify([...visitedDestinations]));
+  } catch {
+    // Navigation still works when session storage is unavailable.
+  }
+}
+
+function routeFromLocation() {
+  const path = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+  if (!path) return { view: "map", noteId: "", valid: true };
+  const [section, encodedId = ""] = path.split("/");
+  if (section === "notes") {
+    let noteId = "";
+    try { noteId = decodeURIComponent(encodedId); } catch { return { view: "map", noteId: "", valid: false }; }
+    return { view: "notebook", noteId, valid: true };
+  }
+  const view = ROUTE_VIEWS.get(section);
+  return view ? { view, noteId: "", valid: true } : { view: "map", noteId: "", valid: false };
+}
+
+function routeForState() {
+  if (state.view === "notebook" && state.publicNote?.id) {
+    return `#/notes/${encodeURIComponent(state.publicNote.id)}`;
+  }
+  return VIEW_ROUTES[state.view] || VIEW_ROUTES.map;
+}
+
+function syncHistory(mode = "push") {
+  const route = routeForState();
+  if (window.location.hash === route) return;
+  window.history[mode === "replace" ? "replaceState" : "pushState"](null, "", route);
+}
+
+async function resolvePublicNote(noteId) {
+  if (!noteId) return null;
+  const bundled = state.site?.notes?.find((note) => note.id === noteId && typeof note.body === "string");
+  if (bundled) return bundled;
+  if (!STATIC_MODE) {
+    try { return await api(`/api/site/notes/${encodeURIComponent(noteId)}`); }
+    catch { return null; }
+  }
+  return null;
+}
+
+async function restoreRouteFromLocation() {
+  const route = routeFromLocation();
+  const localOnly = ["studio", "inbox"].includes(route.view);
+  state.view = localOnly && !state.localAvailable ? "map" : route.view;
+  state.publicNote = state.view === "notebook" ? await resolvePublicNote(route.noteId) : null;
+  if (["studio", "inbox"].includes(state.view)) await loadNotes({ keepSelection: false });
+  if (!route.valid || localOnly && !state.localAvailable || route.noteId && !state.publicNote) {
+    state.view = route.noteId && !state.publicNote ? "notebook" : state.view;
+    syncHistory("replace");
+  }
+}
 
 function icon(name, size = 18) {
   return `<i data-lucide="${name}" width="${size}" height="${size}" aria-hidden="true"></i>`;
@@ -183,6 +271,7 @@ async function loadInitial() {
     state.overview = overviewResult.status === "fulfilled"
       ? overviewResult.value
       : { total: 0, inbox: 0, favorites: 0, published: state.site?.notes?.length || 0, domains: {}, tags: [] };
+    await restoreRouteFromLocation();
     render();
   } catch (error) {
     app.innerHTML = `<section class="fatal-state"><span>!</span><h1>手记没有打开</h1><p>${escapeHtml(error.message)}</p><button data-retry>重试</button></section>`;
@@ -195,6 +284,15 @@ function render() {
   else if (state.view === "notebook") app.innerHTML = renderPublicNotes();
   else if (["studio", "inbox"].includes(state.view)) app.innerHTML = renderNotebook();
   else app.innerHTML = renderDestination();
+  const title = state.publicNote?.title || {
+    notebook: "笔记中心",
+    projects: "项目工坊",
+    collections: "问题解决站",
+    helpers: "资源中心",
+    studio: "本地写作台",
+    inbox: "妖怪邮驿"
+  }[state.view];
+  document.title = title ? `${title} · New的笔记` : "New的笔记 · 项目与解决记录";
   mountIcons();
   if (state.view === "map") {
     window.requestAnimationFrame(() => {
@@ -304,6 +402,15 @@ function renderMap() {
           <em>${escapeHtml(profile.status || "")}</em>
         </div>
       </div>
+      <nav class="mobile-map-nav" aria-label="快速进入工作区">
+        ${LOCATIONS.map((location) => `
+          <button class="mobile-map-link" data-go="${location.id}" aria-label="进入${location.section}，${counts[location.id] || 0} 项">
+            ${icon(location.icon, 18)}
+            <span>${location.shortLabel}</span>
+            <em>${counts[location.id] || 0}</em>
+          </button>
+        `).join("")}
+      </nav>
     </section>`;
 }
 
@@ -345,7 +452,7 @@ function renderPublicNote(note) {
   return `
     <section class="room-page scenic-room public-reader-room">
       <div class="room-backdrop" aria-hidden="true"></div><div class="paper-grain" aria-hidden="true"></div>
-      ${roomHeader({ kicker: `${escapeHtml(domainFor(note.domain).name)} · ${formatDate(note.updatedAt)}`, title: escapeHtml(note.title), iconName: "book-open" })}
+      ${roomHeader({ kicker: `${escapeHtml(domainFor(note.domain).name)} · ${formatDate(note.updatedAt)}`, title: "阅读手记", iconName: "book-open" })}
       <article class="public-reader">
         <button class="reader-back" data-close-public-note>${icon("arrow-left", 15)}<span>返回文章列表</span></button>
         <header><div>${(note.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div><p>${escapeHtml(note.excerpt || "")}</p></header>
@@ -579,7 +686,7 @@ function renderScenicEmpty(iconName, title, body) {
   return `<div class="scenic-empty"><span>${icon(iconName, 28)}</span><div><small>QUIET FOR NOW</small><h2>${title}</h2><p>${body}</p></div><i class="paper-spirit" aria-hidden="true"></i></div>`;
 }
 
-async function navigate(view) {
+async function navigate(view, { historyMode = "push", animate = true } = {}) {
   if (["studio", "inbox"].includes(view) && !state.localAvailable) {
     showToast("写作台只在本机工作台中开放");
     return;
@@ -588,8 +695,10 @@ async function navigate(view) {
   const fromMap = state.view === "map" && view !== "map";
   const destination = LOCATIONS.find((location) => location.id === view);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  transitionVeil.className = `transition-veil active ${fromMap && destination ? "name-ritual" : "quiet-return"}`;
-  if (fromMap && destination) {
+  const fullRitual = animate && fromMap && destination && !visitedDestinations.has(view);
+  const useTransition = animate && state.view !== view;
+  if (useTransition) transitionVeil.className = `transition-veil active ${fullRitual ? "name-ritual" : "quiet-return"}`;
+  if (fullRitual) {
     transitionVeil.style.setProperty("--ritual-scene", `url('${destination.scene}')`);
     transitionVeil.querySelector("[data-ritual-name]").textContent = destination.trueName;
     transitionVeil.querySelector("[data-ritual-place]").textContent = destination.place;
@@ -597,10 +706,12 @@ async function navigate(view) {
     await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 720));
     transitionVeil.classList.add("release");
     await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 980));
-  } else {
-    await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 380));
+    rememberDestination(view);
+  } else if (useTransition) {
+    await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 220));
   }
   state.view = view;
+  state.publicNote = null;
   state.selected = null;
   state.editorMode = "write";
   if (["studio", "inbox"].includes(view)) {
@@ -611,12 +722,14 @@ async function navigate(view) {
     await loadNotes({ keepSelection: false });
   }
   render();
+  if (historyMode !== "none") syncHistory(historyMode);
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (!useTransition) return;
   transitionVeil.classList.add("depart");
   window.setTimeout(() => {
     transitionVeil.className = "transition-veil";
     transitionVeil.removeAttribute("style");
-  }, reduceMotion ? 20 : (fromMap ? 620 : 300));
+  }, reduceMotion ? 20 : (fullRitual ? 620 : 220));
 }
 
 async function refreshAll() {
@@ -820,12 +933,14 @@ app.addEventListener("click", async (event) => {
     if (target.hasAttribute("data-new-note")) return await createNote();
     if (target.dataset.noteId) return await selectNote(target.dataset.noteId);
     if (target.dataset.openPublicNote) {
-      const bundled = state.site?.notes?.find((note) => note.id === target.dataset.openPublicNote && typeof note.body === "string");
-      state.publicNote = bundled || await api(`/api/site/notes/${encodeURIComponent(target.dataset.openPublicNote)}`);
+      state.publicNote = await resolvePublicNote(target.dataset.openPublicNote);
+      if (!state.publicNote) return showToast("这篇公开手记暂时无法打开", "error");
+      syncHistory();
       return render();
     }
     if (target.hasAttribute("data-close-public-note")) {
       state.publicNote = null;
+      syncHistory();
       return render();
     }
     if (target.hasAttribute("data-refresh-notes")) return await refreshNotebookView();
@@ -988,6 +1103,17 @@ document.addEventListener("keydown", (event) => {
     saveCurrentNote().then(() => showToast("手记已保存")).catch((error) => showToast(error.message, "error"));
   }
   if (event.key === "Escape" && confirmDialog.open) confirmDialog.close();
+});
+
+window.addEventListener("popstate", async () => {
+  try {
+    if (state.saving) await saveCurrentNote();
+    await restoreRouteFromLocation();
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (error) {
+    showToast(error.message, "error");
+  }
 });
 
 loadInitial();
