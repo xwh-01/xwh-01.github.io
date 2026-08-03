@@ -966,7 +966,6 @@ body[data-view="helpers"] .room-backdrop { background-image: url("/assets/ayakas
   font-weight: 800;
   white-space: nowrap;
 }
-.mobile-map-nav { display: none; }
 
 .public-notes-room .room-backdrop,
 .public-reader-room .room-backdrop { background-image: url("/assets/notebook/old-house.jpg"); }
@@ -1121,56 +1120,7 @@ body[data-view="helpers"] .room-backdrop { background-image: url("/assets/ayakas
   .rural-map .map-title h1 { max-width: 70vw; font-size: 24px; }
   .rural-map .map-summary { margin-top: 0; padding: 5px; }
   .map-world { top: 108px; width: max(1180px, calc((100dvh - 108px) * 1.7779)); }
-  .map-site-note { display: none; }
-  .mobile-map-nav {
-    position: fixed;
-    z-index: 42;
-    left: 8px;
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: calc(100% - 16px);
-    height: 64px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: hidden;
-    border: 1px solid rgba(255, 248, 220, .42);
-    border-radius: 6px;
-    color: #fff8e5;
-    background: rgba(27, 49, 38, .9);
-    box-shadow: 0 14px 30px rgba(20, 32, 25, .28);
-    backdrop-filter: blur(14px);
-  }
-  .mobile-map-link {
-    position: relative;
-    min-width: 0;
-    display: grid;
-    grid-template-rows: 20px 14px;
-    place-content: center;
-    justify-items: center;
-    gap: 3px;
-    border: 0;
-    border-right: 1px solid rgba(255, 248, 220, .16);
-    padding: 7px 4px;
-    color: inherit;
-    background: transparent;
-    cursor: pointer;
-  }
-  .mobile-map-link:last-child { border-right: 0; }
-  .mobile-map-link:active,
-  .mobile-map-link:focus-visible { color: #2c4538; background: #f0d997; outline: 0; }
-  .mobile-map-link span { overflow: hidden; font-size: 10px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
-  .mobile-map-link em {
-    position: absolute;
-    top: 7px;
-    right: calc(50% - 24px);
-    min-width: 15px;
-    border-radius: 999px;
-    padding: 1px 4px;
-    color: #2c4538;
-    background: #f0d997;
-    font-style: normal;
-    font-size: 8px;
-    font-weight: 900;
-  }
+  .map-site-note { position: fixed; left: 8px; bottom: 8px; width: calc(100% - 16px); }
   .section-intro { grid-template-columns: 1fr; gap: 10px; }
   .room-header { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
   .room-heading { grid-column: 2; min-width: 0; }
@@ -1191,6 +1141,7 @@ body[data-view="helpers"] .room-backdrop { background-image: url("/assets/ayakas
   .rural-map .map-title { max-width: calc(100vw - 64px); }
   .rural-map .map-title .title-seal { display: none; }
   .rural-map .map-title h1 { max-width: 76vw; font-size: 21px; }
+  .map-site-note p { display: none; }
   .public-note-card, .public-note-card.featured { min-height: 250px; padding: 22px; }
   .section-intro h2 { font-size: 29px; }
   .solution-card h2 { font-size: 22px; }
