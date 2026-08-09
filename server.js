@@ -32,6 +32,7 @@ import {
 } from "./lib/agent-links.js";
 import { mergeResourceState, resourceCategoryCounts } from "./lib/resources.js";
 import { createNotebookStore } from "./lib/notebook.js";
+import { applySecurityHeaders, validateApiRequest } from "./lib/request-security.js";
 
 const PORT = Number(process.env.PORT || 4178);
 const HOST = process.env.HOST || "127.0.0.1";
@@ -1011,7 +1012,16 @@ async function serveVibePreview(req, res, url) {
 
 const server = createServer(async (req, res) => {
   try {
+    applySecurityHeaders(res);
     const url = new URL(req.url, `http://${req.headers.host}`);
+    const requestRejection = validateApiRequest({
+      method: req.method,
+      pathname: url.pathname,
+      headers: req.headers,
+    });
+    if (requestRejection) {
+      return sendJson(res, requestRejection.status, { error: requestRejection.error });
+    }
     if (await serveVibePreview(req, res, url)) return;
     if (url.pathname === "/api/site" && req.method === "GET") {
       return sendJson(res, 200, await publicSiteData());

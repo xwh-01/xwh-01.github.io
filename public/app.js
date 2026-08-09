@@ -88,6 +88,90 @@ const state = {
 let saveTimer = null;
 let searchTimer = null;
 
+const VIEW_ROUTES = {
+  map: "#/",
+  notebook: "#/notes",
+  projects: "#/projects",
+  collections: "#/solutions",
+  helpers: "#/resources",
+  studio: "#/studio",
+  inbox: "#/inbox"
+};
+const ROUTE_VIEWS = new Map(Object.entries(VIEW_ROUTES).map(([view, route]) => [route.slice(2), view]));
+const VISITED_DESTINATIONS_KEY = "new-notebook-visited-destinations";
+const visitedDestinations = new Set(readVisitedDestinations());
+
+function readVisitedDestinations() {
+  try {
+    const stored = JSON.parse(window.sessionStorage.getItem(VISITED_DESTINATIONS_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter((id) => LOCATIONS.some((location) => location.id === id)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberDestination(view) {
+  visitedDestinations.add(view);
+  try {
+    window.sessionStorage.setItem(VISITED_DESTINATIONS_KEY, JSON.stringify([...visitedDestinations]));
+  } catch {
+    // Navigation still works when session storage is unavailable.
+  }
+}
+
+function routeFromLocation() {
+  const path = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+  if (!path) return { view: "map", noteKey: "", valid: true };
+  const [section, encodedKey = ""] = path.split("/");
+  if (section === "notes") {
+    try {
+      return { view: "notebook", noteKey: decodeURIComponent(encodedKey), valid: true };
+    } catch {
+      return { view: "map", noteKey: "", valid: false };
+    }
+  }
+  const view = ROUTE_VIEWS.get(section);
+  return view ? { view, noteKey: "", valid: true } : { view: "map", noteKey: "", valid: false };
+}
+
+function routeForState() {
+  if (state.view === "notebook" && state.publicNote) {
+    return `#/notes/${encodeURIComponent(state.publicNote.slug || state.publicNote.id)}`;
+  }
+  return VIEW_ROUTES[state.view] || VIEW_ROUTES.map;
+}
+
+function syncHistory(mode = "push") {
+  const route = routeForState();
+  if (window.location.hash === route) return;
+  window.history[mode === "replace" ? "replaceState" : "pushState"](null, "", route);
+}
+
+async function resolvePublicNote(noteKey) {
+  if (!noteKey) return null;
+  const bundled = state.site?.notes?.find((note) =>
+    (note.slug === noteKey || note.id === noteKey) && typeof note.body === "string"
+  );
+  if (bundled) return bundled;
+  if (!STATIC_MODE) {
+    try { return await api(`/api/site/notes/${encodeURIComponent(noteKey)}`); }
+    catch { return null; }
+  }
+  return null;
+}
+
+async function restoreRouteFromLocation() {
+  const route = routeFromLocation();
+  const localOnly = ["studio", "inbox"].includes(route.view);
+  state.view = localOnly && !state.localAvailable ? "map" : route.view;
+  state.publicNote = state.view === "notebook" ? await resolvePublicNote(route.noteKey) : null;
+  if (["studio", "inbox"].includes(state.view)) await loadNotes({ keepSelection: false });
+  if (!route.valid || (localOnly && !state.localAvailable) || (route.noteKey && !state.publicNote)) {
+    state.view = route.noteKey && !state.publicNote ? "notebook" : state.view;
+    syncHistory("replace");
+  }
+}
+
 function icon(name, size = 18) {
   return `<i data-lucide="${name}" width="${size}" height="${size}" aria-hidden="true"></i>`;
 }
@@ -99,6 +183,15 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function safeExternalUrl(value) {
+  try {
+    const url = new URL(String(value || ""));
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
 }
 
 function formatDate(value, withTime = false) {
@@ -120,7 +213,17 @@ function renderMarkdown(body) {
   const source = String(body || "");
   if (!window.marked?.parse) return `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
   const dirty = window.marked.parse(source, { gfm: true, breaks: true });
-  return window.DOMPurify ? window.DOMPurify.sanitize(dirty, { USE_PROFILES: { html: true } }) : dirty;
+  return window.DOMPurify
+    ? window.DOMPurify.sanitize(dirty, { USE_PROFILES: { html: true } })
+    : `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
+}
+
+function publicNoteBody(note) {
+  const source = String(note?.body || "");
+  const heading = source.match(/^\s*#\s+(.+?)\s*(?:\r?\n|$)/);
+  return heading && heading[1].trim() === String(note?.title || "").trim()
+    ? source.slice(heading[0].length)
+    : source;
 }
 
 function mountIcons() {
@@ -150,7 +253,11 @@ function showToast(message, tone = "default") {
 async function api(path, options = {}) {
   const response = await fetch(path, {
     ...options,
-    headers: { "content-type": "application/json", ...(options.headers || {}) }
+    headers: {
+      "content-type": "application/json",
+      "x-workbench-request": "1",
+      ...(options.headers || {})
+    }
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || `请求失败 (${response.status})`);
@@ -183,6 +290,7 @@ async function loadInitial() {
     state.overview = overviewResult.status === "fulfilled"
       ? overviewResult.value
       : { total: 0, inbox: 0, favorites: 0, published: state.site?.notes?.length || 0, domains: {}, tags: [] };
+    await restoreRouteFromLocation();
     render();
   } catch (error) {
     app.innerHTML = `<section class="fatal-state"><span>!</span><h1>手记没有打开</h1><p>${escapeHtml(error.message)}</p><button data-retry>重试</button></section>`;
@@ -195,11 +303,20 @@ function render() {
   else if (state.view === "notebook") app.innerHTML = renderPublicNotes();
   else if (["studio", "inbox"].includes(state.view)) app.innerHTML = renderNotebook();
   else app.innerHTML = renderDestination();
+  const title = state.publicNote?.title || {
+    notebook: "笔记中心",
+    projects: "项目工坊",
+    collections: "问题解决站",
+    helpers: "资源中心",
+    studio: "本地写作台",
+    inbox: "妖怪邮驿"
+  }[state.view];
+  document.title = title ? `${title} · New的笔记` : "New的笔记 · 项目与解决记录";
   mountIcons();
   if (state.view === "map") {
     window.requestAnimationFrame(() => {
       const canvas = document.querySelector(".rural-map .map-canvas");
-      if (canvas && canvas.scrollWidth > canvas.clientWidth) {
+      if (canvas && window.matchMedia("(max-width: 800px)").matches && canvas.scrollWidth > canvas.clientWidth) {
         canvas.scrollLeft = Math.round((canvas.scrollWidth - canvas.clientWidth) * .42);
       }
     });
@@ -252,6 +369,16 @@ function renderMap() {
           <span><strong>${counts.notebook}</strong> 文章</span>
           <span><strong>${counts.projects}</strong> 项目</span>
           ${state.localAvailable ? `<button class="inbox-seal" data-go="studio" title="本地写作台" aria-label="进入本地写作台">${icon("pen-line", 17)}<em>${overview.total || 0}</em></button>` : ""}
+          <details class="map-menu">
+            <summary title="打开分区导航" aria-label="打开分区导航">${icon("menu", 18)}</summary>
+            <nav class="map-menu-panel" aria-label="网站分区">
+              ${LOCATIONS.map((location) => `
+                <button data-go="${location.id}">
+                  <span>${escapeHtml(location.section)}</span><em>${counts[location.id] || 0}</em>
+                </button>
+              `).join("")}
+            </nav>
+          </details>
           <button class="icon-button map-refresh" data-refresh title="刷新" aria-label="刷新">${icon("refresh-cw")}</button>
         </div>
       </header>
@@ -324,14 +451,21 @@ function renderPublicNotes() {
           <span>01 / NOTES</span>
           <div><h2>不是信息的堆积，是我愿意再次回来的思考。</h2><p>只有在写作台中明确标记为“已公开”的内容，才会出现在这里。</p></div>
         </div>
-        ${notes.length ? `<div class="public-note-grid">${notes.map((note, index) => `
-          <button class="public-note-card ${index === 0 ? "featured" : ""}" data-open-public-note="${escapeHtml(note.id)}">
+        ${notes.length ? `<div class="public-note-grid">${notes.map((note, index) => {
+          const staticArticle = STATIC_MODE && note.slug ? `notes/${encodeURIComponent(note.slug)}/` : "";
+          const tag = staticArticle ? "a" : "button";
+          const openAttribute = staticArticle
+            ? `href="${escapeHtml(staticArticle)}"`
+            : `type="button" data-open-public-note="${escapeHtml(note.id)}"`;
+          return `
+          <${tag} class="public-note-card ${index === 0 ? "featured" : ""}" ${openAttribute}>
             <span class="note-card-number">${String(index + 1).padStart(2, "0")}</span>
             <small>${escapeHtml(domainFor(note.domain).name)} · ${formatDate(note.updatedAt)}</small>
             <h2>${escapeHtml(note.title)}</h2>
             <p>${escapeHtml(note.excerpt || "打开这篇手记继续阅读。")}</p>
             <footer><span>${(note.tags || []).slice(0, 3).map((tag) => `#${escapeHtml(tag)}`).join(" ") || "未分类"}</span>${icon("arrow-right", 17)}</footer>
-          </button>`).join("")}</div>` : `
+          </${tag}>`;
+        }).join("")}</div>` : `
           <div class="publish-empty">
             <span>${icon("book-dashed", 30)}</span>
             <div><small>THE FIRST PUBLIC NOTE</small><h2>公开书架还在等第一篇文章</h2><p>进入本地写作台，写完后点亮“公开”按钮；私人草稿不会出现在这里。</p></div>
@@ -349,7 +483,7 @@ function renderPublicNote(note) {
       <article class="public-reader">
         <button class="reader-back" data-close-public-note>${icon("arrow-left", 15)}<span>返回文章列表</span></button>
         <header><div>${(note.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div><p>${escapeHtml(note.excerpt || "")}</p></header>
-        <div class="markdown-preview public-markdown">${renderMarkdown(note.body)}</div>
+        <div class="markdown-preview public-markdown">${renderMarkdown(publicNoteBody(note))}</div>
       </article>
     </section>`;
 }
@@ -515,7 +649,9 @@ function renderProjects() {
           <span>02 / PROJECTS</span>
           <div><h2>项目不是截图，是一段可以复盘的旅程。</h2><p>记录为什么开始、做了什么、现在走到哪里，以及下一步仍想解决的问题。</p></div>
         </div>
-        ${projects.length ? `<div class="project-grid">${projects.map((project, index) => `
+        ${projects.length ? `<div class="project-grid">${projects.map((project, index) => {
+          const projectUrl = safeExternalUrl(project.url);
+          return `
           <article class="project-card">
             <span>${String(index + 1).padStart(2, "0")}</span>
             <div>
@@ -525,8 +661,9 @@ function renderProjects() {
               <ul>${(project.highlights || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
               <div class="project-tech">${(project.technologies || []).map((tech) => `<em>${escapeHtml(tech)}</em>`).join("")}</div>
             </div>
-            ${project.url ? `<a class="project-link" href="${escapeHtml(project.url)}" target="_blank" rel="noreferrer" aria-label="打开 ${escapeHtml(project.name)}">${icon("arrow-up-right")}</a>` : `<span class="project-status-dot" title="项目记录整理中"></span>`}
-          </article>`).join("")}</div>` : renderScenicEmpty("hammer", "工坊还没有开工", "第一个个人项目会在这里亮起灯。")}
+            ${projectUrl ? `<a class="project-link" href="${escapeHtml(projectUrl)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${escapeHtml(project.name)}">${icon("arrow-up-right")}</a>` : `<span class="project-status-dot" title="项目记录整理中"></span>`}
+          </article>`;
+        }).join("")}</div>` : renderScenicEmpty("hammer", "工坊还没有开工", "第一个个人项目会在这里亮起灯。")}
       </div>
     </section>`;
 }
@@ -565,12 +702,15 @@ function renderHelpers() {
           <span>04 / LIBRARY</span>
           <div><h2>只留下真正用过、愿意再次打开的东西。</h2><p>Skill、Git 仓库和工具都附带一句“为什么值得留”，让收藏不再变成墓地。</p></div>
         </div>
-        ${resources.length ? `<div class="helper-grid">${resources.map((resource) => `
+        ${resources.length ? `<div class="helper-grid">${resources.map((resource) => {
+          const resourceUrl = safeExternalUrl(resource.url);
+          return `
           <article class="helper-card">
             <span class="helper-glyph">${resource.type === "git" ? icon("github", 24) : icon("sparkles", 24)}</span>
             <div><small>${escapeHtml(resource.note || resource.type || "RESOURCE")}</small><h2>${escapeHtml(resource.title)}</h2><p>${escapeHtml(resource.description || "")}</p></div>
-            ${resource.url ? `<div class="resource-actions"><button class="icon-button" data-copy-url="${escapeHtml(resource.url)}" title="复制地址" aria-label="复制地址">${icon("copy", 15)}</button><a class="secondary-button" href="${escapeHtml(resource.url)}" target="_blank" rel="noreferrer">${icon("arrow-up-right", 15)}<span>打开</span></a></div>` : `<span class="local-resource-label">LOCAL</span>`}
-          </article>`).join("")}</div>` : renderScenicEmpty("scroll-text", "书架暂时空白", "把真正好用的 Skill、工具或 Git 地址放到这里。")}
+            ${resourceUrl ? `<div class="resource-actions"><button class="icon-button" data-copy-url="${escapeHtml(resourceUrl)}" title="复制地址" aria-label="复制地址">${icon("copy", 15)}</button><a class="secondary-button" href="${escapeHtml(resourceUrl)}" target="_blank" rel="noopener noreferrer">${icon("arrow-up-right", 15)}<span>打开</span></a></div>` : `<span class="local-resource-label">LOCAL</span>`}
+          </article>`;
+        }).join("")}</div>` : renderScenicEmpty("scroll-text", "书架暂时空白", "把真正好用的 Skill、工具或 Git 地址放到这里。")}
       </div>
     </section>`;
 }
@@ -579,7 +719,7 @@ function renderScenicEmpty(iconName, title, body) {
   return `<div class="scenic-empty"><span>${icon(iconName, 28)}</span><div><small>QUIET FOR NOW</small><h2>${title}</h2><p>${body}</p></div><i class="paper-spirit" aria-hidden="true"></i></div>`;
 }
 
-async function navigate(view) {
+async function navigate(view, { historyMode = "push", animate = true } = {}) {
   if (["studio", "inbox"].includes(view) && !state.localAvailable) {
     showToast("写作台只在本机工作台中开放");
     return;
@@ -588,8 +728,10 @@ async function navigate(view) {
   const fromMap = state.view === "map" && view !== "map";
   const destination = LOCATIONS.find((location) => location.id === view);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  transitionVeil.className = `transition-veil active ${fromMap && destination ? "name-ritual" : "quiet-return"}`;
-  if (fromMap && destination) {
+  const fullRitual = animate && fromMap && destination && !visitedDestinations.has(view);
+  const useTransition = animate && state.view !== view;
+  if (useTransition) transitionVeil.className = `transition-veil active ${fullRitual ? "name-ritual" : "quiet-return"}`;
+  if (fullRitual) {
     transitionVeil.style.setProperty("--ritual-scene", `url('${destination.scene}')`);
     transitionVeil.querySelector("[data-ritual-name]").textContent = destination.trueName;
     transitionVeil.querySelector("[data-ritual-place]").textContent = destination.place;
@@ -597,10 +739,12 @@ async function navigate(view) {
     await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 720));
     transitionVeil.classList.add("release");
     await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 980));
-  } else {
-    await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 380));
+    rememberDestination(view);
+  } else if (useTransition) {
+    await new Promise((resolve) => window.setTimeout(resolve, reduceMotion ? 20 : 220));
   }
   state.view = view;
+  state.publicNote = null;
   state.selected = null;
   state.editorMode = "write";
   if (["studio", "inbox"].includes(view)) {
@@ -611,12 +755,14 @@ async function navigate(view) {
     await loadNotes({ keepSelection: false });
   }
   render();
+  if (historyMode !== "none") syncHistory(historyMode);
   window.scrollTo({ top: 0, behavior: "instant" });
+  if (!useTransition) return;
   transitionVeil.classList.add("depart");
   window.setTimeout(() => {
     transitionVeil.className = "transition-veil";
     transitionVeil.removeAttribute("style");
-  }, reduceMotion ? 20 : (fromMap ? 620 : 300));
+  }, reduceMotion ? 20 : (fullRitual ? 620 : 220));
 }
 
 async function refreshAll() {
@@ -820,12 +966,14 @@ app.addEventListener("click", async (event) => {
     if (target.hasAttribute("data-new-note")) return await createNote();
     if (target.dataset.noteId) return await selectNote(target.dataset.noteId);
     if (target.dataset.openPublicNote) {
-      const bundled = state.site?.notes?.find((note) => note.id === target.dataset.openPublicNote && typeof note.body === "string");
-      state.publicNote = bundled || await api(`/api/site/notes/${encodeURIComponent(target.dataset.openPublicNote)}`);
+      state.publicNote = await resolvePublicNote(target.dataset.openPublicNote);
+      if (!state.publicNote) return showToast("这篇公开手记暂时无法打开", "error");
+      syncHistory();
       return render();
     }
     if (target.hasAttribute("data-close-public-note")) {
       state.publicNote = null;
+      syncHistory();
       return render();
     }
     if (target.hasAttribute("data-refresh-notes")) return await refreshNotebookView();
@@ -916,7 +1064,10 @@ app.addEventListener("click", async (event) => {
       return showToast("地址已复制");
     }
     if (target.dataset.resourceId) {
-      fetch("/api/resources/visit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: target.dataset.resourceId }) }).catch(() => {});
+      api("/api/resources/visit", {
+        method: "POST",
+        body: JSON.stringify({ id: target.dataset.resourceId })
+      }).catch(() => {});
     }
   } catch (error) {
     showToast(error.message, "error");
@@ -988,6 +1139,17 @@ document.addEventListener("keydown", (event) => {
     saveCurrentNote().then(() => showToast("手记已保存")).catch((error) => showToast(error.message, "error"));
   }
   if (event.key === "Escape" && confirmDialog.open) confirmDialog.close();
+});
+
+window.addEventListener("popstate", async () => {
+  try {
+    if (state.saving) await saveCurrentNote();
+    await restoreRouteFromLocation();
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (error) {
+    showToast(error.message, "error");
+  }
 });
 
 loadInitial();

@@ -5,25 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#243329" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="description" content="New的笔记：分享笔记、项目、问题解决记录，以及值得反复使用的 Skills 与 Git 仓库。" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="New的笔记 · 个人知识站" />
     <meta property="og:description" content="笔记、项目、问题解决、Skills 与 Git，都在这张地图上各自有一间工作室。" />
-    <meta property="og:image" content="__SITE_ORIGIN__/og.png" />
+    <meta property="og:url" content="__SITE_ORIGIN__/" />
+    <meta property="og:image" content="__SITE_ORIGIN__/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="__SITE_ORIGIN__/og.png" />
+    <meta name="twitter:title" content="New的笔记 · 个人知识站" />
+    <meta name="twitter:description" content="笔记、项目、问题解决、Skills 与 Git，都在这张地图上各自有一间工作室。" />
+    <meta name="twitter:image" content="__SITE_ORIGIN__/og.jpg" />
     <title>New的笔记 · 项目与解决记录</title>
+    <link rel="canonical" href="__SITE_ORIGIN__/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-mobile-v4.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/assets/ayakashi/generated/natsume-map-background-v4.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main id="app" aria-live="polite">
+    <main id="app">
       <div class="boot-screen" role="status">
         <span class="boot-mark" aria-hidden="true">闻</span>
         <p>正在翻开手记</p>
       </div>
     </main>
+    <noscript>
+      <nav class="noscript-nav" aria-label="网站分区">
+        <strong>New的笔记</strong>
+        <a href="/notes/shareable-personal-notebook/">阅读公开笔记</a>
+      </nav>
+    </noscript>
 
     <div id="transitionVeil" class="transition-veil" aria-hidden="true">
       <div class="ritual-destination"></div>

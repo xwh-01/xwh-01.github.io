@@ -2,6 +2,14 @@ node_modules/
 .DS_Store
 *.log
 .tmp-tests/
+dist/
+github-pages-dist/
+.dist-building/
+.dist-backup/
+.github-pages-building/
+.github-pages-backup/
+.public-content-building/
+.public-content-backup/
 
 # Local/private notebook state is never published.
 notebook/
@@ -13,4 +21,3 @@ data/*
 archive/*
 !archive/README.md
 docs/acceptance/*.png
-github-pages-dist/

@@ -1,0 +1,16 @@
+{
+  "name": "New的笔记",
+  "short_name": "New的笔记",
+  "description": "笔记、项目、问题解决记录、Skills 与 Git 资源。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe1",
+  "theme_color": "#243329",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
