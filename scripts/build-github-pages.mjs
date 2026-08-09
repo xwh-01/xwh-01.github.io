@@ -39,6 +39,7 @@ const [index, app, css, site] = await Promise.all([
 const staticIndex = index
   .replace('<html lang="zh-CN">', '<html lang="zh-CN" data-static="true">')
   .replaceAll('="/', '="')
+  .replace("__SITE_DATA__", Buffer.from(JSON.stringify(site), "utf8").toString("base64"))
   .replaceAll("__SITE_ORIGIN__", publicSiteUrl);
 const staticApp = app
   .replaceAll('"/assets/', '"assets/')

@@ -108,8 +108,9 @@ for (const file of [
   if (!existsSync(path.join(root, file))) issues.push(`Missing public runtime file: ${file}`);
 }
 
-const [builtSite, sitemap, robots, markedRuntime, purifierRuntime] = await Promise.all([
+const [builtSite, pagesIndex, sitemap, robots, markedRuntime, purifierRuntime] = await Promise.all([
   readJson("dist/client/site-data.json"),
+  readText("github-pages-dist/index.html"),
   readText("github-pages-dist/sitemap.xml"),
   readText("github-pages-dist/robots.txt"),
   readText("public/vendor/marked.umd.js"),
@@ -117,6 +118,18 @@ const [builtSite, sitemap, robots, markedRuntime, purifierRuntime] = await Promi
 ]);
 if ((builtSite.notes || []).length !== (publicNotes.notes || []).length) {
   issues.push("Built public notes do not match content/public/notes.json.");
+}
+if (pagesIndex.includes("__SITE_DATA__") || pagesIndex.includes("__SITE_ORIGIN__")) {
+  issues.push("GitHub Pages index still contains an unresolved build placeholder.");
+}
+const embeddedSiteData = pagesIndex.match(/<meta name="site-data" content="([A-Za-z0-9+/=]+)"/);
+try {
+  const decodedSite = JSON.parse(Buffer.from(embeddedSiteData?.[1] || "", "base64").toString("utf8"));
+  if ((decodedSite.notes || []).length !== (publicNotes.notes || []).length) {
+    issues.push("Embedded site data does not contain every public note.");
+  }
+} catch {
+  issues.push("GitHub Pages index has invalid embedded site data.");
 }
 for (const note of publicNotes.notes || []) {
   const staticArticle = `github-pages-dist/notes/${note.slug}/index.html`;

@@ -87,6 +87,7 @@ const state = {
 
 let saveTimer = null;
 let searchTimer = null;
+let markdownRuntimePromise = null;
 
 const VIEW_ROUTES = {
   map: "#/",
@@ -165,6 +166,8 @@ async function restoreRouteFromLocation() {
   const localOnly = ["studio", "inbox"].includes(route.view);
   state.view = localOnly && !state.localAvailable ? "map" : route.view;
   state.publicNote = state.view === "notebook" ? await resolvePublicNote(route.noteKey) : null;
+  if (state.publicNote) await ensureMarkdownRuntime();
+  if (["studio", "inbox"].includes(state.view)) await ensureMarkdownRuntime();
   if (["studio", "inbox"].includes(state.view)) await loadNotes({ keepSelection: false });
   if (!route.valid || (localOnly && !state.localAvailable) || (route.noteKey && !state.publicNote)) {
     state.view = route.noteKey && !state.publicNote ? "notebook" : state.view;
@@ -218,6 +221,31 @@ function renderMarkdown(body) {
     : `<p>${escapeHtml(source).replace(/\n/g, "<br>")}</p>`;
 }
 
+function ensureMarkdownRuntime() {
+  if (window.marked?.parse && window.DOMPurify?.sanitize) return Promise.resolve();
+  if (markdownRuntimePromise) return markdownRuntimePromise;
+  const prefix = STATIC_MODE ? "" : "/";
+  markdownRuntimePromise = Promise.all([
+    loadRuntimeScript(`${prefix}vendor/marked.umd.js`, () => window.marked?.parse),
+    loadRuntimeScript(`${prefix}vendor/purify.min.js`, () => window.DOMPurify?.sanitize)
+  ]).then(() => undefined).catch((error) => {
+    markdownRuntimePromise = null;
+    throw error;
+  });
+  return markdownRuntimePromise;
+}
+
+function loadRuntimeScript(src, ready) {
+  if (ready()) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = () => ready() ? resolve() : reject(new Error(`Runtime did not initialize: ${src}`));
+    script.onerror = () => reject(new Error(`Runtime failed to load: ${src}`));
+    document.head.appendChild(script);
+  });
+}
+
 function publicNoteBody(note) {
   const source = String(note?.body || "");
   const heading = source.match(/^\s*#\s+(.+?)\s*(?:\r?\n|$)/);
@@ -238,7 +266,7 @@ function warmTransitionPortrait() {
 }
 
 window.addEventListener("load", () => {
-  const delay = window.matchMedia("(max-width: 640px)").matches ? 4000 : 1200;
+  const delay = window.matchMedia("(max-width: 640px)").matches ? 8000 : 3000;
   window.setTimeout(warmTransitionPortrait, delay);
 }, { once: true });
 
@@ -272,6 +300,14 @@ async function loadPublicSite() {
       return site;
     } catch {
       // A static export intentionally has no local API.
+    }
+  }
+  if (STATIC_MODE) {
+    const encoded = document.querySelector('meta[name="site-data"]')?.content || "";
+    if (encoded && encoded !== "__SITE_DATA__") {
+      const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+      state.localAvailable = false;
+      return JSON.parse(new TextDecoder().decode(bytes));
     }
   }
   const response = await fetch(STATIC_MODE ? "site-data.json" : "/site-data.json", { cache: "no-store" });
@@ -319,8 +355,22 @@ function render() {
       if (canvas && window.matchMedia("(max-width: 800px)").matches && canvas.scrollWidth > canvas.clientWidth) {
         canvas.scrollLeft = Math.round((canvas.scrollWidth - canvas.clientWidth) * .42);
       }
+      hydrateDeferredMapArt();
     });
   }
+}
+
+function hydrateDeferredMapArt() {
+  const reveal = () => {
+    document.querySelectorAll("[data-map-src]").forEach((image) => {
+      image.src = image.dataset.mapSrc;
+      image.removeAttribute("data-map-src");
+    });
+  };
+  window.setTimeout(() => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(reveal, { timeout: 900 });
+    else reveal();
+  }, 700);
 }
 
 function fireflies() {
@@ -389,12 +439,12 @@ function renderMap() {
             <img class="rural-map-art" src="${mapBackground}" alt="夏日山村里，古树森林、藤原家、神社、木桥、河流、稻田与山间小屋连成一片" width="${mapWidth}" height="${mapHeight}" decoding="async" fetchpriority="high" />
           </div>
           <div class="rural-map-stage map-landmark-layer" aria-hidden="true">
-            <img class="map-landmark-art" src="${mapLandmarks}" alt="" width="${mapWidth}" height="${mapHeight}" decoding="async" fetchpriority="low" />
+            <img class="map-landmark-art" ${compactMap ? `data-map-src="${mapLandmarks}"` : `src="${mapLandmarks}"`} alt="" width="${mapWidth}" height="${mapHeight}" decoding="async" fetchpriority="low" />
           </div>
           <div class="map-character-layer" aria-hidden="true">
             ${LOCATIONS.map((location) => `
               <span class="map-character-presentation character-${location.id} ${location.className}" data-location="${location.id}">
-                <img class="map-character" src="${location.character}" alt="" width="${location.width}" height="${location.height}" decoding="async" fetchpriority="low" draggable="false" />
+                <img class="map-character" ${compactMap && location.id !== "notebook" ? `data-map-src="${location.character}"` : `src="${location.character}"`} alt="" width="${location.width}" height="${location.height}" decoding="async" fetchpriority="low" draggable="false" />
               </span>
             `).join("")}
           </div>
@@ -724,6 +774,7 @@ async function navigate(view, { historyMode = "push", animate = true } = {}) {
     showToast("写作台只在本机工作台中开放");
     return;
   }
+  if (["studio", "inbox"].includes(view)) await ensureMarkdownRuntime();
   if (state.saving) await saveCurrentNote();
   const fromMap = state.view === "map" && view !== "map";
   const destination = LOCATIONS.find((location) => location.id === view);
@@ -787,6 +838,7 @@ async function createNote() {
 
 async function selectNote(id) {
   if (state.saving) await saveCurrentNote();
+  await ensureMarkdownRuntime();
   state.selected = await api(`/api/notebook/notes/${encodeURIComponent(id)}`);
   state.editorMode = state.selected.archived ? "preview" : "write";
   render();
@@ -968,6 +1020,7 @@ app.addEventListener("click", async (event) => {
     if (target.dataset.openPublicNote) {
       state.publicNote = await resolvePublicNote(target.dataset.openPublicNote);
       if (!state.publicNote) return showToast("这篇公开手记暂时无法打开", "error");
+      await ensureMarkdownRuntime();
       syncHistory();
       return render();
     }
