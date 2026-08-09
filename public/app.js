@@ -390,8 +390,8 @@ function renderMap() {
   const mapWidth = compactMap ? 1280 : 1672;
   const mapHeight = compactMap ? 720 : 941;
   const mapBackground = compactMap
-    ? "/assets/ayakashi/generated/natsume-map-background-mobile-v4.webp"
-    : "/assets/ayakashi/generated/natsume-map-background-v4.webp";
+    ? "/assets/ayakashi/generated/natsume-map-background-mobile-v4.avif"
+    : "/assets/ayakashi/generated/natsume-map-background-v4.avif";
   const mapLandmarks = compactMap
     ? "/assets/ayakashi/generated/natsume-landmarks-mobile-v4.webp"
     : "/assets/ayakashi/generated/natsume-landmarks-v4.webp";

@@ -8,4 +8,4 @@ These five prompt specifications record how the current map and character source
 4. `04-hinoe.txt` -> solutions character
 5. `05-little-fox.txt` -> resources character
 
-Character sources used flat chroma-key backgrounds. The reviewed transparent results were compressed into the WebP runtime files under `public/assets/ayakashi/generated/`. Source PNGs, contact sheets and other intermediate files are intentionally not part of the deployable project.
+Character sources used flat chroma-key backgrounds. The reviewed results were compressed into AVIF backgrounds and transparent WebP layers under `public/assets/ayakashi/generated/`. Source PNGs, contact sheets and other intermediate files are intentionally not part of the deployable project.

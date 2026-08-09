@@ -32,7 +32,7 @@ test("the public shell keeps the approved ayakashi identity and runtime boundari
   }
   assert.match(app, /data-toggle-published/);
   assert.match(html, /og:image/);
-  assert.match(html, /rel="preload"[^>]+natsume-map-background-mobile-v4\.webp/);
+  assert.match(html, /rel="preload"[^>]+natsume-map-background-mobile-v4\.avif/);
   assert.match(html, /lucide-subset\.min\.js/);
   assert.doesNotMatch(html, /vendor\/lucide\.min\.js/);
   for (const layer of [
@@ -53,17 +53,30 @@ test("the public shell keeps the approved ayakashi identity and runtime boundari
   assert.ok(!existsSync(path.join(appDir, "public", "assets", "workspace")));
 });
 
-test("the public map ships only compact WebP generated assets", async () => {
+test("the public map ships only compact browser-ready generated assets", async () => {
   const generatedDir = path.join(appDir, "public", "assets", "ayakashi", "generated");
   const names = await readdir(generatedDir);
-  assert.ok(names.length > 0);
-  assert.ok(names.every((name) => name.endsWith(".webp")));
+  assert.deepEqual(names.sort(), [
+    "hinoe-v4.webp",
+    "little-fox-v4.webp",
+    "misuzu-v4.webp",
+    "natsume-landmarks-mobile-v4.webp",
+    "natsume-landmarks-v4.webp",
+    "natsume-map-background-mobile-v4.avif",
+    "natsume-map-background-v4.avif",
+    "nyanko-madara-v4.webp"
+  ]);
   let totalBytes = 0;
   for (const name of names) {
     const bytes = await readFile(path.join(generatedDir, name));
-    assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF", `${name} is not WebP`);
-    assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP", `${name} is not WebP`);
+    if (name.endsWith(".webp")) {
+      assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF", `${name} is not WebP`);
+      assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP", `${name} is not WebP`);
+    } else {
+      assert.equal(bytes.subarray(4, 8).toString("ascii"), "ftyp", `${name} is not AVIF`);
+      assert.match(bytes.subarray(8, 32).toString("ascii"), /avif|avis/, `${name} is not AVIF`);
+    }
     totalBytes += bytes.length;
   }
-  assert.ok(totalBytes < 1.5 * 1024 * 1024, `optimized map assets total ${totalBytes} bytes`);
+  assert.ok(totalBytes < 1.1 * 1024 * 1024, `optimized map assets total ${totalBytes} bytes`);
 });
